@@ -96,7 +96,7 @@ button:disabled{opacity:.45;box-shadow:none}
 #rank span{display:block;height:8px;border-radius:4px;background:rgb(36 26 46/.2);margin-top:4px;max-width:190px;overflow:hidden}
 #rank i{display:block;height:100%;background:var(--ink);border-radius:4px}
 #help{width:46px;padding:0;border-radius:50%;font:400 21px/1 var(--disp)}
-#home h1{flex:none;height:calc(min(100vw,66vh)*.27);margin:0;text-indent:-999em;overflow:hidden}
+#home h1{flex:none;height:calc(min(100vw,66vh)*.23);margin:0;text-indent:-999em;overflow:hidden}
 #pick{flex:1;min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}
 #pick button{height:64px;padding:0;font:400 24px/1 var(--disp)}
 #mid{position:relative;height:100%}
@@ -114,13 +114,19 @@ button:disabled{opacity:.45;box-shadow:none}
 #weps button[aria-pressed=true]{background:var(--ink);color:#fff;transform:translateY(-5px);box-shadow:0 9px 0 rgb(36 26 46/.28)}
 #weps button[aria-pressed=true] canvas{background:var(--b)}
 #weps button:disabled{opacity:1;background:#e2b400}#weps button:disabled canvas{background:#efc315}
-#info{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:12px;align-items:center;margin:2px 0 12px;min-height:70px}
-#desc{margin:0;line-height:1.35}
-#bars{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;line-height:20px}
-#bars i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ink) var(--v),rgb(36 26 46/.2) 0)}
-@media(max-width:360px){#kit canvas{width:30px;height:30px}#kit b{font-size:12px}#kit button{gap:2px;padding-left:2px}#weps button{font-size:12px!important}}
+#info{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:3px 12px;align-items:center;align-content:center;margin:2px 0 12px;padding:8px 12px;height:118px;background:var(--paper);border-radius:14px}
+#info p{margin:0}
+#desc{grid-column:1/-1;display:flex;align-items:center;gap:8px;white-space:nowrap}#desc b{font:400 18px/1.25 var(--disp)}
+#desc i{font-style:normal;font-size:13px;line-height:20px;padding:0 9px;border-radius:10px;color:#fff}
+#what{font-size:15px;line-height:1.35;height:2.7em;display:grid;align-content:center;word-break:auto-phrase;text-wrap:pretty}
+#tip{grid-column:1/-1;font-size:14px;line-height:20px;white-space:nowrap}#tip b{font-size:12px;line-height:18px;display:inline-block;padding:0 7px;margin-right:6px;border-radius:5px;background:var(--bg)}
+#bars{display:grid;grid-template-columns:auto 1fr;gap:0 7px;align-items:center;font-size:13px;line-height:18px}
+#bars i{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--v),rgb(36 26 46/.18) 0)}
+#bars p{grid-column:1/-1;text-align:center;line-height:1.3}#bars p b{display:block;font:400 22px/1.2 var(--disp)}
+#weps button{box-shadow:0 4px 0 rgb(36 26 46/.28),inset 0 -4px 0 var(--k)}
+@media(max-width:360px){#kit canvas{width:30px;height:30px}#kit b{font-size:12px}#kit button{gap:2px;padding-left:2px}#weps button{font-size:12px!important}#info{grid-template-columns:minmax(0,1fr) 84px;gap:1px 8px;padding:6px 10px}#what{font-size:14px;line-height:1.3;height:3.9em}#info.wide #what{height:2.6em}#info.wide{align-content:space-evenly}}
 #go{padding:4px 18px;line-height:1.25}
-@media(max-height:640px){#kit{margin-top:4px}#kit button{min-height:44px}#info{min-height:60px;margin:0 0 8px}#weps button{grid-template-rows:42px 28px}#weps canvas{height:42px}#home{padding-bottom:12px}.big{min-height:54px}}
+@media(max-height:640px){#kit{margin-top:4px}#kit button{min-height:44px}#info{height:114px;margin:0 0 8px}#weps button{grid-template-rows:42px 28px}#weps canvas{height:42px}#home{padding-bottom:12px}.big{min-height:54px}}
 </style>
 <div id="home" class="over">
   <div id="top"><p id="rank"></p><button id="help" aria-label="あそびかた">？</button></div>
@@ -128,7 +134,7 @@ button:disabled{opacity:.45;box-shadow:none}
   <div id="pick"><button id="sL" aria-label="前のキャラ">◀</button><div id="mid"><canvas id="hero"></canvas><div id="sname"></div></div><button id="sR" aria-label="次のキャラ">▶</button></div>
   <div id="kit"></div>
   <div id="weps" role="group"></div>
-  <div id="info"><p id="desc"></p><div id="bars"></div></div>
+  <div id="info" aria-live="polite"><p id="desc"></p><p id="what"></p><div id="bars"></div><p id="tip"></p></div>
   <div class="two"><button class="big" id="net">みんなで対戦</button><button id="go">CPUと<br>練習</button></div>
 </div>
 
@@ -140,7 +146,7 @@ button:disabled{opacity:.45;box-shadow:none}
 .card p{margin:0;text-align:center}
 .card button:not(.big){background:#ece5d6}
 .card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px}
-.card dt{font-family:var(--disp);font-weight:400}.card dd{margin:0}
+.card dt{font-family:var(--disp);font-weight:400}.card dd{margin:0;word-break:auto-phrase;text-wrap:pretty}
 @media(max-height:640px){#howto .card{padding:12px 16px;gap:8px}#howto dl{gap:5px 12px;font-size:14px;line-height:1.35}#howto h2{font-size:24px}}
 .card input{font:900 20px/1 "M PLUS Rounded 1c",sans-serif;height:54px;border:0;border-radius:14px;padding:0 14px;width:100%;background:#ece5d6;color:var(--ink);user-select:text;-webkit-user-select:text}
 .card input::placeholder{color:#6d6376}
@@ -203,12 +209,13 @@ button:disabled{opacity:.45;box-shadow:none}
 
 <div id="howto" class="over modal" hidden><div class="card">
   <h2>あそびかた</h2>
-  <dl><dt>うごく</dt><dd>画面をなぞると動いて、自動でインクが出る。近くの敵は自動でねらう</dd>
-  <dt>もぐる</dt><dd>自分の色の上で押しっぱなし。速くなって、インクと体力が回復し、敵から見えにくい</dd>
-  <dt>サブ</dt><dd>インクを使って道具を出す</dd>
-  <dt>必殺</dt><dd>塗るほどたまる。赤く光ったら使える。ブキ・サブ・必殺はホームで自由に選べる</dd>
-  <dt>しかけ</dt><dd>ジャンプ台、ダッシュ床、ワープ缶は、のるだけ。インク風船は割った人の色で広く塗れる</dd>
-  <dt>勝ち方</dt><dd>30秒後に、床を多く塗っていたチームの勝ち。ラスト10秒は塗りが1.5倍</dd></dl>
+  <dl><dt>勝ち方</dt><dd>30秒で、床を多く塗ったチームの勝ち</dd>
+  <dt>うごく</dt><dd>画面をなぞる。インクは自動で出て、近くの敵も自動でねらう</dd>
+  <dt>もぐる</dt><dd>自分の色の上で押し続ける。速く動けて、インクと体力がもどる</dd>
+  <dt>サブ</dt><dd>インクを使って、ばくだんなどの道具を出す</dd>
+  <dt>必殺</dt><dd>床を塗るとたまる。ボタンが赤く光ったら使える</dd>
+  <dt>しかけ</dt><dd>ジャンプ台などは、のるだけ。風船は、割ると自分の色が広がる</dd>
+  <dt>ラスト</dt><dd>残り10秒は、塗りが1.5倍。最後まであきらめない！</dd></dl>
   <button class="big" id="okHow">わかった！</button>
 </div></div>
 
@@ -229,77 +236,78 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let Q=1,VH=640,PXW=390,CB=170,CT=66; // 見える高さ、画面の幅(px)、操作ボタンと上の表示でかくれる高さ
 // ---------- ゲームの数字（ここを変えると手ざわりが変わる） ----------
 const TIME=30,RUSH=10,HIDE=5,SPEED=120,RESPAWN=2.2,SP_NEED=6500;
+// y=役割の札、d=説明、p=コツ
 // sb=おすすめのサブ、sp=おすすめの必殺（どちらも番号。ホームで変えられる）
 const WEAPONS=[
- {n:'みずてっぽう',s:'てっぽう',d:'連射できて使いやすい',win:0,st:[3,3,3],cd:.11,v:300,range:98,dmg:27,ink:2.9,end:13,trail:7,spread:.13,n1:1,sb:0,sp:0,hp:125},
- {n:'おおモップ',s:'モップ',d:'歩くだけで太く塗れて、ぶつけて倒す',win:0,st:[5,3,1],mop:1,range:26,dmg:70,ink:14,hp:175,sb:7,sp:1},
- {n:'ロングストロー',s:'ストロー',d:'遠くまで一直線。当てると大ダメージ',win:1,st:[2,5,5],cd:.7,v:640,range:205,dmg:85,ink:14,end:19,trail:11,spread:.02,n1:1,sb:10,sp:2,hp:115},
- {n:'どばどばバケツ',s:'どばどば',d:'目の前にどばっとまく。近いほど強い',win:3,st:[3,4,3],cd:.62,v:270,range:92,dmg:22,ink:13,end:11,trail:6,spread:.5,n1:7,sb:2,sp:3,hp:130},
- {n:'シャボンガン',s:'シャボン',d:'ふわふわ飛んで、かべではね返る',win:4,st:[4,3,3],cd:.42,v:210,range:112,dmg:62,ink:7,end:28,trail:0,spread:.22,n1:1,bub:1.25,sb:3,sp:4,hp:125},
- {n:'おえかきブラシ',s:'おえかき',d:'足が速く、走って塗る',win:6,st:[4,2,1],mop:1,range:26,dmg:52,ink:11,wid:15,spd:1.28,hp:140,sb:6,sp:5},
- {n:'ヨーヨー',s:'ヨーヨー',d:'行きと帰りで2回当たる。まとめて倒せる',win:9,st:[3,4,4],cd:.7,v:300,range:118,dmg:44,ink:10.5,end:15,trail:12,spread:0,n1:1,yo:.62,sb:5,sp:6,hp:135},
- {n:'ガチャガチャ',s:'ガチャ',d:'ハンドルを回してためて、一気に連射する',win:5,st:[4,3,4],cd:.055,burst:13,rest:.8,v:360,range:132,dmg:21,ink:1.7,end:12,trail:7,spread:.11,n1:1,sb:4,sp:17,hp:130},
- {n:'ふたごスポイト',s:'ふたご',d:'2本で連射。動きながら「もぐる」をおすと、すべってよける',win:7,st:[3,3,2],cd:.085,v:310,range:84,dmg:21,ink:2.2,end:11,trail:7,spread:.1,n1:1,twin:7,roll:1,sb:13,sp:15,hp:125},
- {n:'ひらひらかさ',s:'かさ',d:'広がるインク。向いているほうの攻撃をかさで防ぐ',win:8,st:[3,3,2],cd:.55,v:270,range:86,dmg:20,ink:10,end:12,trail:7,spread:.3,n1:5,guard:110,sb:8,sp:8,hp:120},
- {n:'クラッカー',s:'クラッカー',d:'おそいけど、飛んだ先でパンとはじける。かすっても痛い',win:10,st:[3,4,3],cd:.62,v:260,range:106,dmg:60,ink:10,end:16,trail:9,spread:.03,n1:1,blast:31,bdmg:62,sb:9,sp:7,hp:125},
- {n:'パチンコ',s:'パチンコ',d:'3つ同時に飛んで、落ちた所があとからはじける',win:12,st:[4,3,4],cd:.68,v:420,range:142,dmg:27,ink:13,end:11,trail:6,spread:.17,fan:1,n1:3,late:1,sb:12,sp:19,hp:120},
- {n:'まどふきスイスイ',s:'まどふき',d:'ふるたびに、横に広いインクの波が飛ぶ',win:14,st:[4,4,3],cd:.56,v:330,range:104,dmg:58,ink:10,end:13,trail:0,spread:.02,n1:1,wave:19,sb:1,sp:13,hp:130},
- {n:'パッチンホチキス',s:'ホチキス',d:'パパパッと3連発。3つとも当てると大ダメージ',win:2,st:[3,4,4],cd:.05,burst:3,rest:.3,v:420,range:136,dmg:34,ink:3.6,end:12,trail:8,spread:.025,n1:1,sb:14,sp:33,hp:125},
- {n:'どかんやかん',s:'やかん',d:'重くておそい。落ちた所で大きくドカンとはじける',win:13,st:[4,5,4],cd:.95,v:235,range:136,dmg:55,ink:16,end:16,trail:10,spread:.03,n1:1,blast:39,bdmg:88,sb:15,sp:32,hp:135}];
+ {n:'みずてっぽう',s:'てっぽう',y:'きほん',d:'まっすぐ連射する。クセがなく、最初におすすめ',p:'塗りながら前に進もう',win:0,st:[3,3,3],cd:.11,v:300,range:98,dmg:27,ink:2.9,end:13,trail:7,spread:.13,n1:1,sb:0,sp:0,hp:125},
+ {n:'おおモップ',s:'モップ',y:'塗り',d:'歩くだけで太い道を塗る。敵にぶつけても強い',p:'角から飛びだしてぶつけよう',win:0,st:[5,3,1],mop:1,range:26,dmg:70,ink:14,hp:175,sb:7,sp:1},
+ {n:'ロングストロー',s:'ストロー',y:'攻撃',d:'細くて長い一発。当たると大ダメージ',p:'遠くからまっすぐねらおう',win:1,st:[2,5,5],cd:.7,v:640,range:205,dmg:85,ink:14,end:19,trail:11,spread:.02,n1:1,sb:10,sp:2,hp:115},
+ {n:'どばどばバケツ',s:'どばどば',y:'攻撃',d:'目の前にどばっとまく。近いほど強い',p:'敵のすぐそばまで近づこう',win:3,st:[3,4,3],cd:.62,v:270,range:92,dmg:22,ink:13,end:11,trail:6,spread:.5,n1:7,sb:2,sp:3,hp:130},
+ {n:'シャボンガン',s:'シャボン',y:'きほん',d:'ふわふわ進む泡を撃つ。かべではね返る',p:'せまい道で使うと強い',win:4,st:[4,3,3],cd:.42,v:210,range:112,dmg:62,ink:7,end:28,trail:0,spread:.22,n1:1,bub:1.25,sb:3,sp:4,hp:125},
+ {n:'おえかきブラシ',s:'おえかき',y:'塗り',d:'足が速く、走った所に道を塗る',p:'敵のいない所を塗ろう',win:6,st:[4,2,1],mop:1,range:26,dmg:52,ink:11,wid:15,spd:1.28,hp:140,sb:6,sp:5},
+ {n:'ヨーヨー',s:'ヨーヨー',y:'攻撃',d:'投げるともどってくる。行きと帰りで2回当たる',p:'ならんだ敵をまとめてねらおう',win:9,st:[3,4,4],cd:.7,v:300,range:118,dmg:44,ink:10.5,end:15,trail:12,spread:0,n1:1,yo:.62,sb:5,sp:6,hp:135},
+ {n:'ガチャガチャ',s:'ガチャ',y:'攻撃',d:'一気に13連射して、少し休む',p:'休む間はもぐってかくれよう',win:5,st:[4,3,4],cd:.055,burst:13,rest:.8,v:360,range:132,dmg:21,ink:1.7,end:12,trail:7,spread:.11,n1:1,sb:4,sp:17,hp:130},
+ {n:'ふたごスポイト',s:'ふたご',y:'きほん',d:'2本で連射。動きながら「もぐる」で、すべってよける',p:'うたれたら横にすべろう',win:7,st:[3,3,2],cd:.085,v:310,range:84,dmg:21,ink:2.2,end:11,trail:7,spread:.1,n1:1,twin:7,roll:1,sb:13,sp:15,hp:125},
+ {n:'ひらひらかさ',s:'かさ',y:'守り',d:'広がるインク。向いているほうの攻撃をかさで防ぐ',p:'敵のほうを向いて進もう',win:8,st:[3,3,2],cd:.55,v:270,range:86,dmg:20,ink:10,end:12,trail:7,spread:.3,n1:5,guard:110,sb:8,sp:8,hp:120},
+ {n:'クラッカー',s:'クラッカー',y:'攻撃',d:'ゆっくり撃つ。飛んだ先でパンとはじける',p:'近くではじけても当たる',win:10,st:[3,4,3],cd:.62,v:260,range:106,dmg:60,ink:10,end:16,trail:9,spread:.03,n1:1,blast:31,bdmg:62,sb:9,sp:7,hp:125},
+ {n:'パチンコ',s:'パチンコ',y:'塗り',d:'3つ同時に飛ぶ。落ちた所があとからはじける',p:'敵の通り道をふさごう',win:12,st:[4,3,4],cd:.68,v:420,range:142,dmg:27,ink:13,end:11,trail:6,spread:.17,fan:1,n1:3,late:1,sb:12,sp:19,hp:120},
+ {n:'まどふきスイスイ',s:'まどふき',y:'攻撃',d:'ふるたびに、横に広いインクの波が飛ぶ',p:'横に逃げる敵にも当たる',win:14,st:[4,4,3],cd:.56,v:330,range:104,dmg:58,ink:10,end:13,trail:0,spread:.02,n1:1,wave:19,sb:1,sp:13,hp:130},
+ {n:'パッチンホチキス',s:'ホチキス',y:'攻撃',d:'パパパッと3連発。全部当てると大ダメージ',p:'正面の敵をねらおう',win:2,st:[3,4,4],cd:.05,burst:3,rest:.3,v:420,range:136,dmg:34,ink:3.6,end:12,trail:8,spread:.025,n1:1,sb:14,sp:33,hp:125},
+ {n:'どかんやかん',s:'やかん',y:'攻撃',d:'ゆっくり撃つ重い玉。落ちた所で大きくはじける',p:'敵が集まった所に強い',win:13,st:[4,5,4],cd:.95,v:235,range:136,dmg:55,ink:16,end:16,trail:10,spread:.03,n1:1,blast:39,bdmg:88,sb:15,sp:32,hp:135}];
 // サブ。f=投げたときの動き（t=投げる、p=置く）。t の数字は BT の番号
 const SUBS=[
- {n:'まんまるばくだん',s:'ばくだん',d:'前に投げて、少したつとドカン',ink:50,t:0},
- {n:'ぺたぺたくん',s:'ぺたぺた',d:'落ちてから長めにためて、大きく爆発する',ink:58,t:1},
- {n:'みずふうせん',s:'ふうせん',d:'落ちたしゅんかんにはじける。軽くて連続で投げられる',ink:32,t:2},
- {n:'くるくる噴水',s:'ふんすい',d:'置くと、7秒間まわりを自動で塗る',ink:55,k:'spr',T:7},
- {n:'ゆらゆらのれん',s:'のれん',d:'前に出して攻撃を止める。さわった敵にダメージ',ink:50,k:'wall',T:4.5},
- {n:'しゅわしゅわソーダ',s:'ソーダ',d:'はずみながら3回はじける',ink:55,t:3},
- {n:'つるつるストーン',s:'つるつる',d:'まっすぐすべって道を塗り、最後にドカン',ink:55,k:'curl',T:1.5},
- {n:'とことこひよこ',s:'ひよこ',d:'近くの敵をトコトコ追いかけて爆発する',ink:52,k:'chick',T:2.8},
- {n:'おいでフラッグ',s:'フラッグ',d:'やられた味方が、2回までここに飛んでもどれる',ink:45,k:'flag',T:22},
- {n:'みつけルーペ',s:'ルーペ',d:'当たった敵の場所が、もぐっていても6秒間わかる',ink:28,t:4},
- {n:'びっくり箱',s:'びっくり',d:'敵が近づくと飛びだす。12秒たっても爆発する',ink:45,k:'mine',T:12},
- {n:'もくもくスプレー',s:'もくもく',d:'けむりに入った敵は、足がおそくなってインクもへる',ink:45,k:'mist',T:5},
- {n:'はねかえレーザー',s:'レーザー',d:'かべで何度もはね返る。当たった敵の場所もわかる',ink:38,k:'laser',T:.95},
- {n:'おいかけロケット',s:'ロケット',d:'敵を見つけると、向きを変えて追いかける',ink:50,k:'torp',T:1.7},
- {n:'ころころハムスター',s:'ハム',d:'ねらった敵へ転がっていく。通り道も塗れる',ink:48,k:'ham',T:2.1},
- {n:'べたべたゼリー',s:'ゼリー',d:'当たった敵は5秒間、足がおそくなる',ink:38,t:9}];
+ {n:'まんまるばくだん',s:'ばくだん',y:'攻撃',d:'前に投げて、すぐドカン。使いやすい',p:'まよったらこれ',ink:50,t:0},
+ {n:'ぺたぺたくん',s:'ぺたぺた',y:'攻撃',d:'落ちて約1秒たつと、大きく爆発する',p:'敵の通り道に投げよう',ink:58,t:1},
+ {n:'みずふうせん',s:'ふうせん',y:'攻撃',d:'落ちたらすぐはじける。続けて投げられる',p:'弱った敵のとどめに',ink:32,t:2},
+ {n:'くるくる噴水',s:'ふんすい',y:'塗り',d:'置くと、7秒間まわりを自動で塗る',p:'敵の少ない所に置こう',ink:55,k:'spr',T:7},
+ {n:'ゆらゆらのれん',s:'のれん',y:'守り',d:'前に出して攻撃を止める。さわった敵にダメージ',p:'うしろにかくれて撃とう',ink:50,k:'wall',T:4.5},
+ {n:'しゅわしゅわソーダ',s:'ソーダ',y:'攻撃',d:'前にはずみながら、3回はじける',p:'逃げる敵に投げよう',ink:55,t:3},
+ {n:'つるつるストーン',s:'つるつる',y:'塗り',d:'まっすぐすべって道を塗り、最後にドカン',p:'塗れた道をもぐって進もう',ink:55,k:'curl',T:1.5},
+ {n:'とことこひよこ',s:'ひよこ',y:'攻撃',d:'近くの敵をトコトコ追いかけて爆発する',p:'かくれずに歩く敵に強い',ink:52,k:'chick',T:2.8},
+ {n:'おいでフラッグ',s:'フラッグ',y:'味方',d:'やられた味方が、2回までここにもどれる',p:'敵の近くにこっそり置こう',ink:45,k:'flag',T:22},
+ {n:'みつけルーペ',s:'ルーペ',y:'さがす',d:'当たった敵の場所が、6秒間わかる。ダメージはなし',p:'敵がもぐっていそうな所へ',ink:28,t:4},
+ {n:'びっくり箱',s:'びっくり',y:'攻撃',d:'敵が近づくと爆発する。12秒たっても爆発',p:'曲がり角に置こう',ink:45,k:'mine',T:12},
+ {n:'もくもくスプレー',s:'もくもく',y:'じゃま',d:'けむりの中の敵は、足がおそくなりインクもへる',p:'敵の逃げ道に出そう',ink:45,k:'mist',T:5},
+ {n:'はねかえレーザー',s:'レーザー',y:'さがす',d:'かべで何度もはね返る。当たった敵の場所もわかる',p:'かべに向けて出そう',ink:38,k:'laser',T:.95},
+ {n:'おいかけロケット',s:'ロケット',y:'攻撃',d:'敵を見つけると、曲がって追いかける',p:'少しはなれて出そう',ink:50,k:'torp',T:1.7},
+ {n:'ころころハムスター',s:'ハム',y:'攻撃',d:'道を塗りながら、敵のほうへ転がって爆発する',p:'遠くの敵に向けて出そう',ink:48,k:'ham',T:2.1},
+ {n:'べたべたゼリー',s:'ゼリー',y:'じゃま',d:'当たった敵は、5秒間足がおそくなる',p:'おそくなった敵を追おう',ink:38,t:9}];
 // 必殺。T=続く時間（ないものは投げるだけ）、fm=へんしん中の動き
 const SPECIALS=[
- {k:'fountain',s:'大噴水',n:'大噴水',d:'自分のまわりに大きくふき出す',T:.55},
- {k:'ball',s:'大玉',n:'大玉ころがし',d:'大玉がころがって、かべではね返る',T:2.4},
- {k:'rain',s:'雨雲',n:'ぽつぽつ雲',d:'塗れていない所に雨雲を出す',T:3.2},
- {k:'six',s:'6つ子',n:'ばくだん6つ子',d:'まわりにばくだんを6個まく'},
- {k:'foam',s:'あわあわ',n:'あわあわ',d:'まわりにシャボン玉をまきちらす',T:1.1},
- {k:'paw',s:'肉球',n:'にくきゅう',d:'空から大きな肉球スタンプ',T:1.25},
- {k:'wheel',s:'大車輪',n:'大車輪',d:'ヨーヨー2つをぶんぶん回す',T:2.6},
- {k:'zooka',s:'どーん砲',n:'どーん砲',d:'遠くまで飛ぶ大きな玉を3発',T:1.9,fm:1},
- {k:'dome',s:'ドーム',n:'まもりドーム',d:'味方も入れるドームで、外からの攻撃を防ぐ',T:6},
- {k:'zip',s:'バネ',n:'びよーんバネ',d:'4回続けて大ジャンプ。敵をめがけて着地でドカン',T:3,fm:1},
- {k:'miss',s:'花火',n:'追いかけ花火',d:'敵みんなの場所に、上から花火を落とす'},
- {k:'genki',s:'みんな玉',n:'みんなの大玉',d:'元気をためて、特大の玉を投げる',T:1,fm:1},
- {k:'wave',s:'太鼓',n:'ドンドコ太鼓',d:'音の波が3回広がる。当たった敵の場所もわかる',T:2.7},
- {k:'vac',s:'そうじき',n:'おそうじき',d:'敵のインクを吸いこんで、大玉にして返す',T:2.3,fm:1},
- {k:'wail',s:'ビーム',n:'おおごえビーム',d:'ラッパが敵のほうを向いて、かべもこえて攻撃',T:3.1},
- {k:'jet',s:'リュック',n:'ふわふわリュック',d:'空にうかんで、はじける玉を撃つ',T:4.2,fm:1},
- {k:'stamp',s:'ハンマー',n:'ぺったんハンマー',d:'走りながらハンマーをたたきつける',T:3.2,fm:1},
- {k:'crab',s:'チョキさん',n:'のりのりチョキさん',d:'カニに乗って連射。攻撃にも強くなる',T:4.5,fm:1},
- {k:'shark',s:'ざぶーん',n:'うきわでざぶーん',d:'サメでまっすぐ突進して、大爆発',T:.95,fm:1},
- {k:'strike',s:'三兄弟',n:'ぐるぐる三兄弟',d:'前のほうに、うずまきを3つ落とす',T:2.1},
- {k:'cool',s:'ジュース',n:'ひえひえジュース',d:'味方みんなの足が速くなり、もどるのも早くなる。8秒間',T:1.2},
- {k:'decoy',s:'にせもの',n:'にせもの大行進',d:'にせものが6人。少したつと爆発する'},
- {k:'kraken',s:'たこさま',n:'たこさまへんしん',d:'攻撃がきかないたこになって体当たり',T:4,fm:1},
- {k:'triple',s:'どすこい',n:'どすこいパンチ',d:'自分と左右、3か所を同時にドスン',T:.6},
- {k:'screen',s:'カーテン',n:'まっくらカーテン',d:'前に進むカーテン。中の敵は画面が見えにくくなる',T:3.4},
- {k:'torn',s:'大王',n:'ぐるぐる大王',d:'ステージのどこでも、いちばん塗りたい所に特大のうずまき',T:2.3},
- {k:'blare',s:'スピーカー',n:'どでかスピーカー',d:'少しためて、はしからはしまで届く太い音の攻撃',T:2.6},
- {k:'bar',s:'ベール',n:'きらきらベール',d:'4秒間、攻撃がきかない。さわった味方にも分けられる',T:4},
- {k:'rush',s:'サブ祭り',n:'サブなげほうだい',d:'4秒間、自分のサブをインクなしで次々に出す',T:4.2},
- {k:'echo',s:'みっけ',n:'みんなみっけ',d:'敵全員の場所が10秒間わかる。味方のインクも満タンに',T:1.2},
- {k:'hball',s:'ころころ',n:'ころころボール',d:'ボールに入って体当たり。最後に大爆発',T:4,fm:1},
- {k:'bub',s:'でか泡',n:'でかシャボン',d:'大きなシャボン玉が3つ。敵の攻撃を止めて、順番にはじける',T:2.7},
- {k:'armor',s:'もこもこ',n:'もこもこ毛布',d:'味方みんなが、もこもこに守られる。8秒間',T:1.2},
- {k:'ray',s:'びゅーん',n:'びゅーんみずでっぽう',d:'遠くまでとどく水流。向きを変えながら、かべもつらぬく',T:3.4,fm:1}];
+ {k:'fountain',s:'大噴水',n:'大噴水',y:'攻撃',d:'自分のまわりに、大きくインクがふき出す',p:'敵にかこまれたら使おう',T:.55},
+ {k:'ball',s:'大玉',n:'大玉ころがし',y:'塗り',d:'大玉がころがって塗る。かべではね返る',p:'広いほうへ転がそう',T:2.4},
+ {k:'rain',s:'雨雲',n:'ぽつぽつ雲',y:'塗り',d:'塗れていない所に、雲がインクを降らせる',p:'場所は自動。いつ使ってもOK',T:3.2},
+ {k:'six',s:'6つ子',n:'ばくだん6つ子',y:'塗り',d:'まわりに、ばくだんを6個まく',p:'塗れていない所で使おう'},
+ {k:'foam',s:'あわあわ',n:'あわあわ',y:'塗り',d:'まわりに、シャボン玉をたくさんまく',p:'広い所で使おう',T:1.1},
+ {k:'paw',s:'肉球',n:'にくきゅう',y:'攻撃',d:'目の前に、大きな肉球が空から落ちる',p:'敵のほうを向いて使おう',T:1.25},
+ {k:'wheel',s:'大車輪',n:'大車輪',y:'攻撃',d:'ヨーヨー2つを、ぶんぶん回して戦う',p:'敵に近づいて使おう',T:2.6},
+ {k:'zooka',s:'どーん砲',n:'どーん砲',y:'攻撃',d:'遠くまで飛ぶ大きな玉を、3発撃つ',p:'はなれた敵に向けて撃とう',T:1.9,fm:1},
+ {k:'dome',s:'ドーム',n:'まもりドーム',y:'守り',d:'6秒間、外からの攻撃を防ぐ。味方も入れる',p:'守りたい場所で使おう',T:6},
+ {k:'zip',s:'バネ',n:'びよーんバネ',y:'攻撃',d:'4回続けて大ジャンプ。着地するたびドカン',p:'近くの敵を自動でねらう',T:3,fm:1},
+ {k:'miss',s:'花火',n:'追いかけ花火',y:'攻撃',d:'敵みんなの場所に、上から花火が落ちる',p:'どこにいても使える'},
+ {k:'genki',s:'みんな玉',n:'みんなの大玉',y:'攻撃',d:'1秒ためて、前に特大の玉を投げる',p:'敵が集まった所へ投げよう',T:1,fm:1},
+ {k:'wave',s:'太鼓',n:'ドンドコ太鼓',y:'攻撃',d:'音の波が3回広がる。当たった敵の場所もわかる',p:'敵の多い所で使おう',T:2.7},
+ {k:'vac',s:'そうじき',n:'おそうじき',y:'守り',d:'前からの攻撃を吸いこみ、最後に大玉を飛ばす',p:'撃ってくる敵のほうを向こう',T:2.3,fm:1},
+ {k:'wail',s:'ビーム',n:'おおごえビーム',y:'攻撃',d:'ラッパを置くと、敵を向いてかべごしに攻撃する',p:'遠くの敵にもとどく',T:3.1},
+ {k:'jet',s:'リュック',n:'ふわふわリュック',y:'攻撃',d:'約4秒間、空からはじける玉を撃つ',p:'少しはなれて撃とう',T:4.2,fm:1},
+ {k:'stamp',s:'ハンマー',n:'ぺったんハンマー',y:'攻撃',d:'走りながら、何度もハンマーをたたきつける',p:'敵を追いかけて使おう',T:3.2,fm:1},
+ {k:'crab',s:'チョキさん',n:'のりのりチョキさん',y:'攻撃',d:'カニに乗って連射。受けるダメージもへる',p:'前に出てせめよう',T:4.5,fm:1},
+ {k:'shark',s:'ざぶーん',n:'うきわでざぶーん',y:'攻撃',d:'まっすぐ突進して、最後に大爆発',p:'敵のほうを向いて使おう',T:.95,fm:1},
+ {k:'strike',s:'三兄弟',n:'ぐるぐる三兄弟',y:'塗り',d:'前のほうに、うずまきが3つ落ちる',p:'敵の陣地に向けて使おう',T:2.1},
+ {k:'cool',s:'ジュース',n:'ひえひえジュース',y:'味方',d:'8秒間、味方みんなの足が速くなり、早くもどれる',p:'味方が多いときに使おう',T:1.2},
+ {k:'decoy',s:'にせもの',n:'にせもの大行進',y:'攻撃',d:'にせものが6人あらわれて、少したつと爆発する',p:'にせものにまぎれて進もう'},
+ {k:'kraken',s:'たこさま',n:'たこさまへんしん',y:'攻撃',d:'4秒間、攻撃がきかないたこになって体当たり',p:'敵の中へつっこもう',T:4,fm:1},
+ {k:'triple',s:'どすこい',n:'どすこいパンチ',y:'攻撃',d:'自分と左右、3か所を同時にドスン',p:'敵が近くに来たら使おう',T:.6},
+ {k:'screen',s:'カーテン',n:'まっくらカーテン',y:'じゃま',d:'前に進む幕。中の敵は画面が見えにくくなる',p:'敵の集まる所へ向けよう',T:3.4},
+ {k:'torn',s:'大王',n:'ぐるぐる大王',y:'塗り',d:'塗れていない所に、特大のうずまきが落ちる',p:'場所は自動。いつ使ってもOK',T:2.3},
+ {k:'blare',s:'スピーカー',n:'どでかスピーカー',y:'攻撃',d:'1秒ためて、はしからはしまでとどく太い攻撃',p:'向きを決めてから使おう',T:2.6},
+ {k:'bar',s:'ベール',n:'きらきらベール',y:'守り',d:'4秒間、攻撃がきかない。さわった味方も守る',p:'味方のそばで使おう',T:4},
+ {k:'rush',s:'サブ祭り',n:'サブなげほうだい',y:'塗り',d:'4秒間、サブをインクなしで次々に出す',p:'塗りたいほうを向こう',T:4.2},
+ {k:'echo',s:'みっけ',n:'みんなみっけ',y:'さがす',d:'10秒間、敵全員の場所がわかる。味方のインクも満タン',p:'インクがへったら使おう',T:1.2},
+ {k:'hball',s:'ころころ',n:'ころころボール',y:'攻撃',d:'4秒間、ボールで体当たり。最後に大爆発',p:'最後は敵のそばへ行こう',T:4,fm:1},
+ {k:'bub',s:'でか泡',n:'でかシャボン',y:'守り',d:'3つの大きな泡が攻撃を止めて、順にはじける',p:'泡のうしろから進もう',T:2.7},
+ {k:'armor',s:'もこもこ',n:'もこもこ毛布',y:'味方',d:'8秒間、味方みんなが受けるダメージをへらす',p:'味方といっしょにせめよう',T:1.2},
+ {k:'ray',s:'びゅーん',n:'びゅーんみずでっぽう',y:'攻撃',d:'遠くまでとどく水流。かべもつらぬく',p:'撃ちながら向きを変えられる',T:3.4,fm:1}];
 // アイコンの絵の番号
 const icS=i=>i<14?i:25+i,icX=i=>i<25?14+i:16+i;
 const SPK=Object.fromEntries(SPECIALS.map((x,i)=>[x.k,{...x,i}]));
@@ -1023,6 +1031,8 @@ $('pause').onclick=pause;$('resume').onclick=()=>{audio();G.paused=false;musicOn
 $('snd').onclick=()=>{save.mute=!save.mute;keep();if(out)out.gain.value=save.mute?0:.5;$('snd').textContent=save.mute?'音を出す':'音を消す'};
 let onlyRead=false,after=null;$('help').onclick=()=>{onlyRead=true;show('howto')};$('okHow').onclick=()=>{save.how=true;keep();if(onlyRead){onlyRead=false;show('home')}else if(after){const f=after;after=null;f()}else start()};
 
+// 役割の札の色。サブと必殺はこの順にならぶ
+const KIND={'きほん':'#5b4a6b','塗り':'#00766c','攻撃':'#c81e4a','守り':'#2456c9','味方':'#a24a00','さがす':'#7b3fc4','じゃま':'#46505c'},byKind=L=>L.map((_,i)=>i).sort((a,b)=>{const k=Object.keys(KIND);return k.indexOf(L[a].y)-k.indexOf(L[b].y)||a-b}),KO=[0,byKind(SUBS),byKind(SPECIALS)];
 let tab=0;const ORDER=WEAPONS.map((_,i)=>i).sort((a,b)=>WEAPONS[a].win-WEAPONS[b].win);
 const menu=()=>{const w=save.wins,i=RANKS.findIndex(r=>r[0]>save.pts),nx=RANKS[i],lo=nx?RANKS[i-1][0]:0;
   $('rank').innerHTML=`<b>${rankOf(save.pts)}</b>${nx?`あと${nx[0]-save.pts}点で${nx[1]}`:'最高ランク！'}<span><i style="width:${nx?(save.pts-lo)/(nx[0]-lo)*100:100}%"></i></span>`;
@@ -1030,13 +1040,14 @@ const menu=()=>{const w=save.wins,i=RANKS.findIndex(r=>r[0]>save.pts),nx=RANKS[i
   const kit=kitOf(save.wep),col=G.st.c[0],now=[save.wep,...kit],tabs=[['ブキ',WEAPONS[save.wep].s],['サブ',SUBS[kit[0]].s],['必殺',SPECIALS[kit[1]].s]];
   $('kit').innerHTML=tabs.map((x,i)=>`<button id="tab${i}" aria-pressed="${tab===i}"><canvas width="114" height="114"></canvas><span>${x[0]}<b>${x[1]}</b></span></button>`).join('');
   [...$('kit').children].forEach((b,i)=>{const x=b.firstChild.getContext('2d');i?x.drawImage(kitImg(i===1?icS(kit[0]):icX(kit[1]),col),0,0,114,114):x.drawImage(wepImg(save.wep,col),0,19,114,76);b.onclick=()=>{tab=i;audio();tone(560,.06,.08);heroC.wi=-1;menu();$('tab'+i).focus({preventScroll:true})}});
-  const L=[WEAPONS,SUBS,SPECIALS][tab],ids=tab?L.map((_,i)=>i):ORDER,pre=['wep','sub','spc'][tab];$('weps').setAttribute('aria-label',tabs[tab][0]);
-  $('weps').innerHTML=ids.map(i=>{const x=L[i],k=(x.win||0)-w;return `<button id="${pre}${i}" aria-label="${x.n}" aria-pressed="${now[tab]===i}" ${k>0?'disabled':''} ${x.s.length>4?'style="font-size:14px"':''}><canvas width="240" height="150"></canvas>${k>0?`あと${k}勝`:x.s}</button>`}).join('');
+  const L=[WEAPONS,SUBS,SPECIALS][tab],ids=tab?KO[tab]:ORDER,pre=['wep','sub','spc'][tab];$('weps').setAttribute('aria-label',tabs[tab][0]);
+  $('weps').innerHTML=ids.map(i=>{const x=L[i],k=(x.win||0)-w;return `<button id="${pre}${i}" aria-label="${x.n}" aria-pressed="${now[tab]===i}" ${k>0?'disabled':''} style="--k:${KIND[x.y]}${x.s.length>4?';font-size:14px':''}"><canvas width="240" height="150"></canvas>${k>0?`あと${k}勝`:x.s}</button>`}).join('');
   [...$('weps').children].forEach((b,n)=>{const i=ids[n],c=b.firstChild,x=c.getContext('2d');tab?x.drawImage(kitImg(tab===1?icS(i):icX(i),col),47,2,146,146):x.drawImage(wepImg(i,col),13,4,214,142);
     if(b.disabled){x.globalCompositeOperation='source-in';x.fillStyle='#a37f00';x.fillRect(0,0,240,150)}
     b.onclick=()=>{if(tab){const k=kitOf(save.wep);k[tab-1]=i;save.kit={...save.kit,[save.wep]:k}}else save.wep=i;keep();audio();tone(660,.07,.1);heroC.pop=performance.now()+500;menu();$(pre+i).focus({preventScroll:true})}});
   const sb=$(pre+now[tab]),key=pre+now[tab];if(heroC.wi!==key){heroC.wi=key;const c=$('weps');c.scrollLeft=sb.offsetLeft-c.offsetLeft-c.clientWidth/2+sb.offsetWidth/2}
-  const it=L[now[tab]];$('desc').textContent=tab?it.n+'：'+it.d:it.d;$('info').className=tab===2?'wide':'';$('bars').innerHTML=(tab?[['インク',it.ink/12]]:['塗り','強さ','距離'].map((n,i)=>[n,WEAPONS[save.wep].st[i]])).map(([n,v])=>`${n}<i style="--v:${v*20}%"></i>`).join('')};
+  const it=L[now[tab]];$('desc').innerHTML=`<b>${it.n}</b><i style="background:${KIND[it.y]}">${it.y}</i>`;$('what').textContent=it.d;$('tip').innerHTML=`<b>コツ</b>${it.p}`;$('info').className=tab===2?'wide':'';
+  $('bars').innerHTML=tab?`<p>満タンで<b>${floor(100/it.ink)}回</b></p>`:['塗り','強さ','距離'].map((n,i)=>`${n}<i style="--v:${it.st[i]*20}%"></i>`).join('')};
 const turn=d=>{look=(look+d+4)%4;audio();tone(520,.06,.1);if(SKINS[look][1]<=save.wins){save.skin=look;keep();heroC.pop=performance.now()+600}menu()};
 $('sL').onclick=()=>turn(-1);$('sR').onclick=()=>turn(1);
 const rivals=()=>{$('rivals').innerHTML=RIVALS.map((r,i)=>`<button id="riv${i}"><canvas width="258" height="252"></canvas><div><b>${r.n}</b><span>${r.d}</span><span>${save.rec[i][0]}勝${save.rec[i][1]}敗</span></div></button>`).join('');
