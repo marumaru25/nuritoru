@@ -140,8 +140,8 @@ button:disabled{opacity:.45;box-shadow:none}
 </div>
 
 <style>
-.modal{background:rgb(36 26 46/.5);display:grid;align-items:end;padding:12px}
-.card{background:var(--paper);border-radius:26px;padding:20px 18px;width:100%;max-width:420px;margin:0 auto;display:grid;gap:12px;animation:up .22s cubic-bezier(.2,1.3,.5,1)}
+.modal{background:rgb(36 26 46/.5);display:flex;flex-direction:column;padding:12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}
+.card{background:var(--paper);border-radius:26px;padding:20px 18px;width:100%;max-width:420px;margin:auto auto 0;flex:none;display:grid;gap:12px;animation:up .22s cubic-bezier(.2,1.3,.5,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .card h2{margin:0;font:400 30px/1.1 var(--disp);text-align:center}
 .card p{margin:0;text-align:center}
@@ -362,6 +362,10 @@ const NET={b:null,uid:'',code:null,k:'',mem:{},meta:{},info:{},m:null,live:false
 const KEY='nuritoru-v1';
 let save={pts:0,wins:0,games:0,streak:0,best:0,skin:0,wep:0,kit:{},riv:0,lv:null,left:false,shake:2,vib:true,lay:{},mute:false,how:false,rec:[[0,0],[0,0],[0,0]],name:'',onl:[0,0]};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+// セーブがこわれていても遊べるように、おかしい値は最初の値にもどす
+{const ok=(k,n)=>{if(!(Number.isInteger(save[k])&&save[k]>=0&&save[k]<n))save[k]=0},obj=k=>{if(!save[k]||typeof save[k]!=='object'||Array.isArray(save[k]))save[k]={}},pair=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)?v:[0,0];
+  for(const k of ['pts','wins','games','streak','best'])ok(k,1e9);ok('wep',WEAPONS.length);ok('skin',SKINS.length);ok('riv',RIVALS.length);if(![0,1,2].includes(save.shake))save.shake=2;obj('kit');obj('lay');
+  save.rec=[0,1,2].map(i=>pair(save.rec&&save.rec[i]));save.onl=pair(save.onl);save.name=typeof save.name==='string'?save.name.slice(0,8):''}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const kitOf=w=>{const k=save.kit&&save.kit[w]||[],q=WEAPONS[w];return [SUBS[k[0]]?k[0]:q.sb,SPECIALS[k[1]]?k[1]:q.sp]},packW=(w,k)=>w+100*(k[0]+1)+10000*(k[1]+1);
 const rankOf=p=>RANKS.filter(r=>p>=r[0]).pop()[1];
@@ -817,7 +821,7 @@ const tick=dt=>{G.clock+=dt;for(const m of G.gim)if(m.off>0)m.off-=dt;
     if(z.k==='ball'){const X=z.x+z.vx*dt,Y=z.y+z.vy*dt;if(solid(X+Math.sign(z.vx)*15,z.y))z.vx*=-1;else z.x=X;if(solid(z.x,Y+Math.sign(z.vy)*15))z.vy*=-1;else z.y=Y;if(z.g)continue;if(hypot(z.x-(z.lx||0),z.y-(z.ly||0))>7){z.lx=z.x;z.ly=z.y;stamp(z.x,z.y,29*Math.sqrt(rushK()),p.t,p)}
       for(const e of G.P)if(e.t!==p.t&&!e.dead&&hypot(e.x-z.x,e.y-z.y)<34&&!(z.hits[e.i]>z.t)){z.hits[e.i]=z.t+.5;hit(e,90,p)}}
     }
-  G.zones=G.zones.filter(z=>z.t<=z.T);for(const p of G.P)if(p.spOn&&!G.zones.some(z=>z.by===p))p.spOn=0;
+  G.zones=G.zones.filter(z=>z.t<=z.T);for(const p of G.P)if((p.spOn||p.form)&&!G.zones.some(z=>z.by===p)){p.spOn=0;p.form=''} // 必殺が終わったら必ず元にもどす
 };
 const fxTick=dt=>{G.shk=max(0,(G.shk||0)-dt*24);if(G.cut&&(G.cut.t+=dt)>CUT)G.cut=null;$('feed').style.opacity=G.cut?0:1;for(const f of G.fx){f.l-=dt;if(!f.ring&&!f.soul){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=260*dt}}G.fx=G.fx.filter(f=>f.l>0);for(const t of G.txt){t.l-=dt;t.y-=24*dt}G.txt=G.txt.filter(t=>t.l>0)};
 
