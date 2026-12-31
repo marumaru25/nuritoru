@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--p
 button:active,button.on{transform:translateY(4px);box-shadow:0 0 0 transparent}
 button:focus-visible,input:focus-visible{outline:4px solid #2c5bff;outline-offset:2px}
 button:disabled{opacity:.45;box-shadow:none}
-#app{position:relative;height:100%;max-width:min(100vw,66vh);min-width:min(100vw,320px);margin:auto;overflow:hidden;background:var(--bg)}
+#app{position:relative;height:100%;max-width:min(100vw,66vh);min-width:min(100vw,320px);margin:auto;overflow:hidden;overflow:clip;background:var(--bg)}
 [hidden]{display:none!important}
 #stage,#stage canvas,.over,#hurt,#wipe{position:absolute;inset:0;width:100%;height:100%}
 #stage{touch-action:none}#stage canvas{display:block}
@@ -174,6 +174,15 @@ button:disabled{opacity:.45;box-shadow:none}
 .card .seg button{background:none;box-shadow:none;min-height:44px;padding:0 4px;border-radius:10px;transform:none}.card .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 [data-left] #stick{left:auto;right:24px}[data-left] #dive{right:auto;left:16px}[data-left] #bomb{right:auto;left:130px}[data-left] #sp{right:auto;left:92px}[data-left] #combo{left:auto;right:16px}
 @media(max-width:360px){#stick{left:9px;width:110px;height:110px}[data-left] #stick{right:9px}#knob{inset:25px}.row{grid-template-columns:84px minmax(0,1fr);gap:6px}.card .seg button{padding:0;white-space:nowrap}}
+#edit{z-index:1;touch-action:none;background:linear-gradient(#e6dfd0 calc(100% - 194px),var(--ink) 0 calc(100% - 190px),var(--bg) 0)}
+[data-v=edit] #play{z-index:2;visibility:visible!important}[data-v=edit] #play button{pointer-events:none}[data-v=edit] :is(#hud,#time,#pause,#feed,#call,#combo,#hurt){visibility:hidden}
+[data-v=edit] #ctl .sel{outline:4px dashed #2c5bff;outline-offset:7px}[data-v=edit] #ctl .hit{outline:4px solid #c81e4a;outline-offset:7px}
+#ep{position:relative;margin:10px;padding:12px 14px 14px;border-radius:22px;background:var(--paper);display:grid;gap:8px;text-align:center}
+#ep h2{margin:0;font:400 20px/1.2 var(--disp)}#ep p{margin:0;font-size:14px;line-height:20px}#ep p.bad{color:#b3123c}
+#ep button{background:#ece5d6}#ep .seg button{background:none;box-shadow:none;transform:none;min-height:44px;padding:0;white-space:nowrap;font-size:15px}#ep .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#ez{display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px 46px;gap:7px;align-items:center;font-size:15px}#ez button{padding:0;font-size:20px}#ez input{width:100%;height:44px;margin:0;accent-color:var(--ink);touch-action:none}
+#ep .seg{grid-auto-columns:auto}#ep .half button{padding:6px 2px;white-space:nowrap}
+#ep #eO{background:var(--go);color:#fff;box-shadow:0 4px 0 var(--god)}
 #msg{min-height:24px}
 #code{font:400 50px/1 var(--disp);letter-spacing:.06em;text-align:center}
 .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -230,12 +239,19 @@ button:disabled{opacity:.45;box-shadow:none}
 <div id="pmenu" class="over modal" hidden><div class="card">
   <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button id="pset">せってい</button><button id="quit">ホームにもどる</button>
 </div></div>
+<div id="edit" class="over" hidden><div id="ep">
+  <h2>ボタンの位置と大きさ</h2><p>ボタンを指で動かしてね</p>
+  <div class="seg" id="eb" role="group"></div>
+  <div id="ez"><span>大きさ</span><button id="eS" aria-label="小さく">−</button><input id="eR" type="range" min="70" max="150" step="5" aria-label="大きさ"><button id="eL" aria-label="大きく">＋</button><b id="eN"></b></div>
+  <div class="half"><button id="eD">はじめにもどす</button><button id="eO">できた</button></div>
+</div></div>
 <div id="set" class="over modal" hidden><div class="card">
   <h2>せってい</h2>
   <div class="row"><span>スティック</span><div class="seg" data-k="left"></div></div>
   <div class="row"><span>画面のゆれ</span><div class="seg" data-k="shake"></div></div>
   <div class="row" id="vibR"><span>振動</span><div class="seg" data-k="vib"></div></div>
   <div class="row"><span>音</span><div class="seg" data-k="mute"></div></div>
+  <button id="toEdit">ボタンの位置と大きさ</button>
   <button class="big" id="setOk">もどる</button>
 </div></div>
 <div id="wipe"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 14Q12 11 25 14T50 14T75 14T100 14V122q-4 4-8 0v8q-4 5-8 0v-9q-5-4-10 1v12q-4.5 6-9 0v-13q-5-4-10 0v5q-4 5-8 0v-6q-6-4-11 1v15q-4.5 6-9 0v-16q-5-4-9 0v7q-4 5-8 0v-8q-5-4-10 2z"/></svg></div>
@@ -344,7 +360,7 @@ const NET={b:null,uid:'',code:null,k:'',mem:{},meta:{},info:{},m:null,live:false
 
 // ---------- 保存 ----------
 const KEY='nuritoru-v1';
-let save={pts:0,wins:0,games:0,streak:0,best:0,skin:0,wep:0,kit:{},riv:0,lv:null,left:false,shake:2,vib:true,mute:false,how:false,rec:[[0,0],[0,0],[0,0]],name:'',onl:[0,0]};
+let save={pts:0,wins:0,games:0,streak:0,best:0,skin:0,wep:0,kit:{},riv:0,lv:null,left:false,shake:2,vib:true,lay:{},mute:false,how:false,rec:[[0,0],[0,0],[0,0]],name:'',onl:[0,0]};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const kitOf=w=>{const k=save.kit&&save.kit[w]||[],q=WEAPONS[w];return [SUBS[k[0]]?k[0]:q.sb,SPECIALS[k[1]]?k[1]:q.sp]},packW=(w,k)=>w+100*(k[0]+1)+10000*(k[1]+1);
@@ -989,7 +1005,7 @@ const hud=()=>{const hide=G.on&&G.t<=HIDE,a=pct(1),b=pct(2),me=G.P[0];
 // ---------- 流れ ----------
 const fit=()=>{const w=$('app').clientWidth,h=$('app').clientHeight,d=min(2.5,window.devicePixelRatio||1)*Q,e=min(1.5*Q,d);if(w<20)return;PXW=w;VH=VW*h/w;CB=196*VW/w;CT=66*VW/w;
   cv.width=w*d;cv.height=h*d;glc.width=w*e;glc.height=h*e;camTo(0,true);if(G.mode==='demo')titleInk()};
-const show=n=>{for(const i of ['home','res','howto','pmenu','set','online','lobby','vsel'])$(i).hidden=i!==n;$('app').dataset.v=n||''};
+const show=n=>{for(const i of ['home','res','howto','pmenu','set','edit','online','lobby','vsel'])$(i).hidden=i!==n;$('app').dataset.v=n||''};
 const home=()=>{if(NET.code)leave();NET.live=false;G.on=false;G.paused=false;G.mode='demo';musicOn=false;$('call').textContent='';comboTxt(0);setup(true);show('home');menu();titleInk()};
 const wipe=f=>{const e=$('wipe');if(calm||e.className==='in')return f();e.className='in';setTimeout(()=>{f();e.className='out'},270)};
 const start=()=>{audio();if(!save.how){show('howto');return}
@@ -1025,13 +1041,17 @@ const judge=()=>{if(G.mode!=='judge')return;
   },1250)};
 
 const inp={x:0,y:0,dive:false,keys:{}};
+// ボタンの置き場所。x=スティック側・ボタン側それぞれの端から、y=下から（どちらもまん中まで）、s=大きさ
+const PADS=[['stick','スティック'],['dive','もぐる'],['bomb','サブ'],['sp','必殺']],laySize=i=>{const v=save.lay&&save.lay[i];return v&&v.s>=.7&&v.s<=1.5?v.s:1};
+const layout=()=>{const A=$('app'),aw=A.clientWidth,ah=A.clientHeight;for(const [i] of PADS){const e=$(i),v=save.lay&&save.lay[i],q=e.style;q.left=q.right=q.bottom=q.scale='';if(!v||!isFinite(v.x+v.y))continue;
+    const w=e.offsetWidth,k=laySize(i),m=w*k/2+5,L=(i==='stick')!==!!save.left;q[L?'right':'left']='auto';q[L?'left':'right']=clamp(v.x,m,max(m,aw-m))-w/2+'px';q.bottom=clamp(v.y,m,max(m,ah-(i==='stick'?120:0)-m))-w/2+'px';q.scale=k}};
 const release=()=>{inp.x=inp.y=0;inp.dive=false;inp.keys={};sid=null;$('stick').style.transform='';$('knob').style.transform='';$('dive').classList.remove('on')};
 let sid=null,ox=0,oy=0;
 const home0=()=>$('stick').style.transform='';
 const down=e=>{if(sid!==null||e.target.closest('button'))return;e.preventDefault();sid=e.pointerId;ox=e.clientX;oy=e.clientY;try{e.currentTarget.setPointerCapture(sid)}catch(_){}
-  const r=$('stick').getBoundingClientRect(),a=$('app').getBoundingClientRect(),x=clamp(ox,a.left+66,a.right-66),y=clamp(oy,a.top+120,a.bottom-66);$('stick').style.transform=`translate(${x-r.left-r.width/2}px,${y-r.top-r.height/2}px)`};
-const drag=e=>{if(e.pointerId!==sid)return;let x=e.clientX-ox,y=e.clientY-oy,d=hypot(x,y),m=40;if(d>m){ox+=x*(1-m/d);oy+=y*(1-m/d);x*=m/d;y*=m/d;d=m}
-  $('knob').style.transform=`translate(${x*.8}px,${y*.8}px)`;if(d<6){inp.x=inp.y=0}else{const k=min(1,d/24)/d;inp.x=x*k;inp.y=y*k}};
+  const r=$('stick').getBoundingClientRect(),a=$('app').getBoundingClientRect(),k=laySize('stick'),m=r.width/2+3,x=clamp(ox,a.left+m,a.right-m),y=clamp(oy,a.top+120,a.bottom-m);$('stick').style.transform=`translate(${(x-r.left-r.width/2)/k}px,${(y-r.top-r.height/2)/k}px)`};
+const drag=e=>{if(e.pointerId!==sid)return;let x=e.clientX-ox,y=e.clientY-oy,d=hypot(x,y),q=laySize('stick'),m=40*q;if(d>m){ox+=x*(1-m/d);oy+=y*(1-m/d);x*=m/d;y*=m/d;d=m}
+  $('knob').style.transform=`translate(${x/q*.8}px,${y/q*.8}px)`;if(d<6){inp.x=inp.y=0}else{const k=min(1,d/24/q)/d;inp.x=x*k;inp.y=y*k}};
 const up=e=>{if(e.pointerId!==sid)return;sid=null;inp.x=inp.y=0;home0();$('knob').style.transform=''};
 for(const i of ['stage']){const t=$(i);t.addEventListener('pointerdown',down);t.addEventListener('pointermove',drag);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);t.addEventListener('lostpointercapture',up)}
 const db=$('dive');db.addEventListener('pointerdown',e=>{e.preventDefault();inp.dive=true;db.classList.add('on');try{db.setPointerCapture(e.pointerId)}catch(_){}if(G.on)tone(500,.12,.08,'sine',180)});
@@ -1048,10 +1068,23 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 $('pause').onclick=pause;$('resume').onclick=()=>{audio();G.paused=false;musicOn=true;show('')};$('quit').onclick=$('toHome').onclick=()=>wipe(home);$('again').onclick=()=>NET.code?(NET.pub||!isHost()?toLobby():begin()):start();$('go').onclick=()=>{audio();rivals();show('vsel')};$('vBack').onclick=()=>show('home');
 // 設定。[表示, 値] の順
 const SEG={lv:[['よわい',0],['ふつう',1],['つよい',2]],left:[['左',false],['右',true]],shake:[['なし',0],['弱め',1],['ふつう',2]],vib:[['なし',false],['あり',true]],mute:[['なし',true],['あり',false]]};
-const segs=()=>{$('app').toggleAttribute('data-left',!!save.left);document.querySelectorAll('.seg').forEach(d=>{const k=d.dataset.k;d.setAttribute('role','group');d.replaceChildren(...SEG[k].map(([t,v])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',save[k]===v);
+const segs=()=>{$('app').toggleAttribute('data-left',!!save.left);layout();document.querySelectorAll('.seg[data-k]').forEach(d=>{const k=d.dataset.k;d.setAttribute('role','group');d.replaceChildren(...SEG[k].map(([t,v])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',save[k]===v);
   b.onclick=()=>{save[k]=v;keep();audio();if(out)out.gain.value=save.mute?0:.5;tone(560,.06,.08);if(k==='vib'&&v)try{navigator.vibrate?.(60)}catch(_){}segs();[...d.children].find(x=>x.textContent===t).focus({preventScroll:true})};return b}))})};
 if(!(save.lv>=0&&save.lv<3)||save.lv===null)save.lv=save.wins>7?2:save.wins>2?1:0;$('vibR').hidden=!navigator.vibrate;segs();
 let setBack='home';$('gear').onclick=()=>{setBack='home';show('set')};$('pset').onclick=()=>{setBack='pmenu';show('set')};$('setOk').onclick=()=>show(setBack);
+// ボタンの位置と大きさを変える画面
+let ed='stick',grab=null;const padAt=i=>{const r=$(i).getBoundingClientRect(),a=$('app').getBoundingClientRect();return {x:r.left+r.width/2-a.left,y:a.bottom-r.top-r.height/2,r:r.width/2}};
+const edit=()=>{layout();const P=PADS.map(([i])=>padAt(i)),bad=PADS.map((_,a)=>P.some((q,b)=>a!==b&&hypot(P[a].x-q.x,P[a].y-q.y)<P[a].r+q.r-7));
+  PADS.forEach(([i],n)=>{$(i).classList.toggle('sel',i===ed);$(i).classList.toggle('hit',bad[n])});const p=$('ep').children[1],b=bad.includes(true);p.textContent=b?'ボタンが重なっているよ':'ボタンを指で動かしてね';p.className=b?'bad':'';
+  const k=Math.round(laySize(ed)*100);$('eR').value=k;$('eN').textContent=k+'%';$('eb').replaceChildren(...PADS.map(([i,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i===ed);b.onclick=()=>{ed=i;edit()};return b}))};
+const put=(x,y,s)=>{const A=$('app'),aw=A.clientWidth,w=$(ed).offsetWidth*s/2+5,top=A.clientHeight-$('ep').offsetTop-$('ep').offsetHeight-6;x=clamp(x,w,aw-w);y=clamp(y,w,max(w,top-w));save.lay={...save.lay,[ed]:{x:Math.round((ed==='stick')!==!!save.left?x:aw-x),y:Math.round(y),s}};edit()};
+const size=v=>{const p=padAt(ed);put(p.x,p.y,clamp(v,70,150)/100);keep()};
+$('toEdit').onclick=()=>{release();show('edit');edit()};$('eO').onclick=()=>{PADS.forEach(([i])=>$(i).classList.remove('sel','hit'));keep();show('set')};$('eD').onclick=()=>{save.lay={};keep();edit()};
+$('eR').oninput=e=>size(+e.target.value);$('eS').onclick=()=>size(Math.round(laySize(ed)*100)-5);$('eL').onclick=()=>size(Math.round(laySize(ed)*100)+5);
+{const E=$('edit'),at=e=>{const a=$('app').getBoundingClientRect();return [e.clientX-a.left,a.bottom-e.clientY]};
+  E.addEventListener('pointerdown',e=>{if(grab||e.target.closest('#ep'))return;const [x,y]=at(e);let b=null,m=1;for(const [i] of PADS){const p=padAt(i),d=hypot(p.x-x,p.y-y)/(p.r+10);if(d<m){m=d;b=[i,p.x-x,p.y-y]}}if(!b)return;e.preventDefault();ed=b[0];grab={id:e.pointerId,x:b[1],y:b[2]};try{E.setPointerCapture(e.pointerId)}catch(_){}edit()});
+  E.addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;const [x,y]=at(e);put(x+grab.x,y+grab.y,laySize(ed))});
+  const up=e=>{if(grab&&e.pointerId===grab.id){grab=null;keep()}};for(const n of ['pointerup','pointercancel','lostpointercapture'])E.addEventListener(n,up)}
 let onlyRead=false,after=null;$('help').onclick=()=>{onlyRead=true;show('howto')};$('okHow').onclick=()=>{save.how=true;keep();if(onlyRead){onlyRead=false;show('home')}else if(after){const f=after;after=null;f()}else start()};
 
 // 役割の札の色。サブと必殺はこの順にならぶ
@@ -1089,7 +1122,7 @@ const frame=now=>{requestAnimationFrame(frame);const dt=min(.1,(now-last)/1000||
   {const h=G.mode==='game'&&!G.on&&G.cd>1.45?'hidden':'';if($('play').style.visibility!==h)$('play').style.visibility=h}
   slow=slow*.97+(dt>.024?.03:0);if(slow>.8&&Q>.5&&G.on){Q-=.25;slow=0;fit()}
   draw()};
-new ResizeObserver(()=>{if(IM.h)fit()}).observe($('app'));self.nuri={NET,own,G,save,tick,cam,cnt,setup,pct,solid,GIMS,special,bomb,putSub,SUBS,SPECIALS,SPK,WEAPONS,SP_NEED,get TIME(){return TIME}};$('lr').onclick=()=>location.reload();let ln=0;Promise.all(LOADS.map(n=>load(n).then(()=>$('lb').style.transform=`scaleX(${++ln/LOADS.length})`))).then(()=>{$('ld').hidden=true;home();fit();requestAnimationFrame(frame);
+new ResizeObserver(()=>{layout();if(IM.h)fit()}).observe($('app'));self.nuri={NET,own,G,save,tick,cam,cnt,setup,pct,solid,GIMS,special,bomb,putSub,SUBS,SPECIALS,SPK,WEAPONS,SP_NEED,get TIME(){return TIME}};$('lr').onclick=()=>location.reload();let ln=0;Promise.all(LOADS.map(n=>load(n).then(()=>$('lb').style.transform=`scaleX(${++ln/LOADS.length})`))).then(()=>{$('ld').hidden=true;home();fit();requestAnimationFrame(frame);
 const rm=(location.search.match(/[?&]room=(\d{4})\b/)||[])[1];if(rm){$('cd').value=rm;$('nm').value=save.name;show('online');say2('なまえを入れて「はいる」を押してね')}}).catch(e=>{console.warn(e);$('lt').textContent='絵を読みこめなかったよ';$('lr').hidden=false});
 document.fonts?.load('400 52px "Dela Gothic One"','ヌリトル').then(()=>{if(G.mode==='demo'&&IM.h)titleInk()}).catch(()=>{});
 }
