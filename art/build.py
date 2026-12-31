@@ -1,28 +1,43 @@
 from r import *
 import os,re,sys
-O='/home/claude/nuritoru/img';os.makedirs(O,exist_ok=True)
+from PIL import ImageFilter
+# 使い方：art/ で `npm i three` と `python3 -m http.server 5056` をしてから `python3 build.py`（c0〜c3 t h で一部だけ、props で障害物・アイコンも）
+O='../img';PROPS='props' in sys.argv
 def mask(i):
     a=i.convert('RGB').split()[0]; m=Image.new('RGBA',i.size,(255,255,255,0)); m.putalpha(Image.composite(a,Image.new('L',i.size,0),i.split()[3])); return m
+def edge(o,w): # 外側だけに、やわらかい茶色の線
+    e=o.split()[3].filter(ImageFilter.GaussianBlur(w)).point(lambda v:max(0,min(255,int((v-40)*4))));l=Image.new('RGBA',o.size,'#7d5148');l.putalpha(e);l.alpha_composite(o);return l
 def sv(i,n,q=88): i.save(f'{O}/{n}.webp',quality=q,method=6,alpha_quality=90)
 meta={}
+WHAT=sys.argv[1:] or ['c0','c1','c2','c3','t','h']
 with Rr() as r:
+    r.g.evaluate('three.line(false)')
     P=144;SZ=5.28
     for k in range(4):
-        rows=[]
+        if f'c{k}' not in WHAT: continue
         b=r('sheet','char',k,16,7,P*2,SZ,False);m=mask(r('sheet','char',k,16,7,P*2,SZ,True))
-        sv(down(b,2),f'c{k}');sv(down(m,4),f'c{k}m',70)
-    b=r('sheet','tool',0,16,4,P*2,SZ,False);m=mask(r('sheet','tool',0,16,4,P*2,SZ,True));sv(down(b,2),'t');sv(down(m,4),'tm',70)
-    H=512;A=Image.new('RGBA',(H*4,H*5));B=Image.new('RGBA',(H*2,H*5//2));tb=[]
+        sv(down(edge(b,2.2),2),f'c{k}');sv(down(m,4),f'c{k}m',70)
+    if 't' in WHAT:
+        b=r('sheet','tool',0,16,4,P*2,SZ,False);m=mask(r('sheet','tool',0,16,4,P*2,SZ,True));sv(down(edge(b,2.2),2),'t');sv(down(m,4),'tm',70)
+    if 'h' not in WHAT and not PROPS: sys.exit()
+    H=512;A=Image.new('RGBA',(H*5,H*5));B=Image.new('RGBA',(H*5//2,H*5//2))
     for y in range(5):
-        for x in range(4):
-            a=('char',y,['idle','blink','happy','sad'][x]) if y<4 else ('tool',x,'')
-            i=down(r('hero',*a,H*2,False),2);A.paste(i,(x*H,y*H));B.paste(down(mask(r('hero',*a,H*2,True)),4),(x*H//2,y*H//2))
-            if y==4: b=i.getbbox();tb.append([b[0],b[1],b[2]-b[0],b[3]-b[1]])
-    sv(A,'h',90);sv(B,'hm',75);meta['TB']=tb
+        for x in range(5 if y<4 else 4):
+            a=('char',y,['idle','blink','happy','sad','go'][x]) if y<4 else ('tool',x,'')
+            i=down(edge(r('hero',*a,H*2,False),4.5),2);A.paste(i,(x*H,y*H));B.paste(down(mask(r('hero',*a,H*2,True)),4),(x*H//2,y*H//2))
+    sv(A,'h',90);sv(B,'hm',75)
+    # ブキえらび用：手のない絵を 256x170 いっぱいに
+    A=Image.new('RGBA',(1024,170));B=A.copy()
+    for x in range(4):
+        i=edge(r('hero','tool',x,'bare',1536,False),6);m=mask(r('hero','tool',x,'bare',1536,True));q=i.getbbox();k=max((q[2]-q[0])/244,(q[3]-q[1])/160)
+        for o,w in ((A,i),(B,m)): w=down(w.crop(q),k);o.paste(w,(x*256+128-w.width//2,85-w.height//2))
+    sv(A,'w',90);sv(B,'wm',80)
+    if not PROPS: sys.exit()
+    r.g.evaluate('three.line(true)')
     I=Image.new('RGBA',(256*5,256));J=Image.new('RGBA',(256*5,256))
     for x,n in enumerate(['bomb','star','drop','can','spill']): I.paste(down(r('icon',n,768,False),3),(x*256,0));J.paste(down(mask(r('icon',n,768,True)),3),(x*256,0))
     sv(I,'i',90);sv(J,'im',80)
-    g=open('/home/claude/nuritoru.html').read();walls=[json.loads(x) for x in re.findall(r'walls:(\[\[.*?\]\])',g)]
+    g=open('../index.html').read();walls=[json.loads(x) for x in re.findall(r'walls:(\[\[.*?\]\])',g)]
     SS=3;meta['PR']=[]
     for t,ws in enumerate(walls):
         sizes=[];

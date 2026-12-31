@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#ffd21f">
 <meta name="description" content="床をインクで塗り合う、1回30秒の4対4バトル。友だちともCPUとも遊べる。">
 <meta property="og:title" content="ヌリトル"><meta property="og:description" content="30秒で決着！床をインクで塗り合う4対4バトル">
-<meta property="og:image" content="https://marumaru25.github.io/nuritoru/og.png?v=3"><meta property="og:url" content="https://marumaru25.github.io/nuritoru/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png?v=3"><link rel="apple-touch-icon" href="icon.png?v=3">
+<meta property="og:image" content="https://marumaru25.github.io/nuritoru/og.png?v=4"><meta property="og:url" content="https://marumaru25.github.io/nuritoru/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png?v=4"><link rel="apple-touch-icon" href="icon.png?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;900&display=swap">
 <style>
 /* 色：看板の黄／下地の白／墨／決定の赤。チーム色は試合ごとに変わる。文字：見出しは Dela Gothic One、本文は M PLUS Rounded 1c */
@@ -353,7 +353,7 @@ const setup=(demo,net)=>{if(!net)NET.flip=false;
     ...[0,1,2,3].map(i=>mk(2,i,(i+save.riv+1)%4,[[0,1,0,1],[0,1,3,0],[2,3,0,1]][save.riv][i]))];
   if(net){const my=net.ro.findIndex(r=>r.u===NET.uid);G.P=net.ro.map((r,id)=>{const tc=id<4?1:2,p=mk(NET.flip?3-tc:tc,id%4,clamp(r.s|0,0,3),clamp(r.w|0,0,3),id===my);p.id=id;p.uid=r.u;p.nm=r.u?String(r.n||'').slice(0,8):'CPU';p.own=false;return p}).sort((a,b)=>b.me-a.me||a.t-b.t)}
   for(const p of G.P)paint(p.x,p.y,34,p.t,0,0);
-  G.shots=[];G.bombs=[];G.fx=[];G.txt=[];G.zones=[];G.cut=null;G.shk=0;if(!demo)heroImg(G.P[0].skin,'happy',s.c[0]);G.t=TIME;G.rush=false;camTo(0,true);
+  G.shots=[];G.bombs=[];G.fx=[];G.txt=[];G.zones=[];G.cut=null;G.shk=0;if(!demo){heroImg(G.P[0].skin,'go',s.c[0]);toolImg(WEAPONS.indexOf(G.P[0].w),s.c[0])}G.t=TIME;G.rush=false;camTo(0,true);
   if(!demo&&IM.h)for(const p of G.P){sheet('c'+p.skin,s.c[p.t-1]);sheet('t',s.c[p.t-1])}
   document.documentElement.style.setProperty('--a',s.c[0]);document.documentElement.style.setProperty('--b',s.c[1]);if(IM.i)document.querySelectorAll('[data-i]').forEach(c=>{const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(iconImg(c.dataset.i,c.dataset.i==='drop'?lite2(s.c[0]):s.c[0]),0,0,c.width,c.height)})};
 const lite2=c=>'#'+rgb(c).map(v=>floor(v+(255-v)*.55).toString(16).padStart(2,'0')).join('');
@@ -568,7 +568,7 @@ const tick=dt=>{G.clock+=dt;
     }
   G.zones=G.zones.filter(z=>z.t<=z.T);for(const p of G.P)if(p.spOn&&!G.zones.some(z=>z.by===p))p.spOn=0;
 };
-const fxTick=dt=>{G.shk=max(0,(G.shk||0)-dt*24);if(G.cut&&(G.cut.t+=dt)>CUT)G.cut=null;for(const f of G.fx){f.l-=dt;if(!f.ring&&!f.soul){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=260*dt}}G.fx=G.fx.filter(f=>f.l>0);for(const t of G.txt){t.l-=dt;t.y-=24*dt}G.txt=G.txt.filter(t=>t.l>0)};
+const fxTick=dt=>{G.shk=max(0,(G.shk||0)-dt*24);if(G.cut&&(G.cut.t+=dt)>CUT)G.cut=null;$('feed').style.opacity=G.cut?0:1;for(const f of G.fx){f.l-=dt;if(!f.ring&&!f.soul){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=260*dt}}G.fx=G.fx.filter(f=>f.l>0);for(const t of G.txt){t.l-=dt;t.y-=24*dt}G.txt=G.txt.filter(t=>t.l>0)};
 
 // ---------- 絵 ----------
 const INK='#241a2e',dark=(h,k=.72)=>'rgb('+rgb(h).map(v=>floor(v*k)).join()+')',lite=(h,k=.35)=>'rgb('+rgb(h).map(v=>floor(v+(255-v)*k)).join()+')';
@@ -576,9 +576,9 @@ const el=(c,x,y,a,b,f,s=2.2,r=0)=>{c.beginPath();c.ellipse(x,y,max(0,a),max(0,b)
 const box=(c,x,y,a,b,f,r=2,s=2)=>{c.beginPath();c.roundRect?c.roundRect(x,y,a,b,r):c.rect(x,y,a,b);c.fillStyle=f;c.fill();if(s){c.lineWidth=s;c.strokeStyle=INK;c.stroke()}};
 // 3Dで作って書き出した絵（img/）。チーム色の部分は灰色で、同じ場所の「色マスク」に色をのせて使う
 const IM={},FR=144,FS=76; // FR=1コマのpx、FS=ゲーム内の大きさ
-const TB=[[255, 267, 137, 134], [280, 185, 173, 211], [255, 294, 205, 88], [218, 245, 153, 164]],PR=[{"108x48": 0, "84x30": 282, "48x84": 510, "60x30": 900, "60x36": 1128}, {"60x30": 0, "30x168": 228, "30x108": 870, "84x30": 1332, "90x27": 1560}, {"120x30": 0, "30x120": 228, "84x30": 726, "30x96": 954, "96x27": 1380}];
-const LOADS=['h','hm','i','im','t','tm','c0','c0m','c1','c1m','c2','c2m','c3','c3m','p0','p1','p2'];
-const load=n=>new Promise((ok,ng)=>{const e=new Image();e.onload=()=>{IM[n]=e;ok()};e.onerror=ng;e.src=`img/${n}.webp?v=3`});
+const PR=[{"108x48": 0, "84x30": 282, "48x84": 510, "60x30": 900, "60x36": 1128}, {"60x30": 0, "30x168": 228, "30x108": 870, "84x30": 1332, "90x27": 1560}, {"120x30": 0, "30x120": 228, "84x30": 726, "30x96": 954, "96x27": 1380}];
+const LOADS=['h','hm','w','wm','i','im','t','tm','c0','c0m','c1','c1m','c2','c2m','c3','c3m','p0','p1','p2'];
+const load=n=>new Promise((ok,ng)=>{const e=new Image();e.onload=()=>{IM[n]=e;ok()};e.onerror=ng;e.src=`img/${n}.webp?v=4`});
 const tint=(base,mask,c,x,y,w,h,W2,H2)=>{const o=document.createElement('canvas'),q=mask.width/base.width;o.width=W2;o.height=H2;const a=o.getContext('2d'),b=document.createElement('canvas');b.width=W2;b.height=H2;const d=b.getContext('2d');
   d.fillStyle=c;d.fillRect(0,0,W2,H2);d.globalCompositeOperation='hard-light';d.drawImage(base,x,y,w,h,0,0,W2,H2);d.globalCompositeOperation='destination-in';d.drawImage(mask,x*q,y*q,w*q,h*q,0,0,W2,H2);
   a.drawImage(base,x,y,w,h,0,0,W2,H2);a.drawImage(b,0,0);b.width=0;return o};
@@ -586,8 +586,8 @@ let bigC=new Map(),smallC=new Map();
 const keepN=(m,k,n,f)=>{let v=m.get(k);if(v){m.delete(k);m.set(k,v);return v}v=f();m.set(k,v);if(m.size>n){const o=m.keys().next().value;m.get(o).width=0;m.delete(o)}return v};
 const rim=i=>{const o=document.createElement('canvas');o.width=i.width;o.height=i.height;const x=o.getContext('2d');for(let k=0;k<8;k++)x.drawImage(i,cos(k*PI/4)*2.6,sin(k*PI/4)*2.6);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.globalCompositeOperation='source-over';x.drawImage(i,0,0);i.width=0;return o};
 const sheet=(n,c)=>keepN(bigC,n+c,11,()=>{const i=tint(IM[n],IM[n+'m'],c,0,0,IM[n].width,IM[n].height,IM[n].width,IM[n].height);return n==='t'?i:rim(i)});
-const MOOD={idle:0,blink:1,happy:2,sad:3},cellH=(x,y,c)=>keepN(smallC,'h'+x+y+c,40,()=>tint(IM.h,IM.hm,c,x*512,y*512,512,512,512,512));
-const heroImg=(skin,m,c)=>cellH(MOOD[m],skin,c),toolImg=(i,c)=>cellH(i,4,c),ICON={bomb:0,star:1,drop:2,can:3,spill:4},iconImg=(n,c)=>keepN(smallC,'i'+n+c,40,()=>tint(IM.i,IM.im,c,ICON[n]*256,0,256,256,256,256));
+const MOOD={idle:0,blink:1,happy:2,sad:3,go:4},cellH=(x,y,c)=>keepN(smallC,'h'+x+y+c,40,()=>tint(IM.h,IM.hm,c,x*512,y*512,512,512,512,512));
+const heroImg=(skin,m,c)=>cellH(MOOD[m],skin,c),toolImg=(i,c)=>cellH(i,4,c),wepImg=(i,c)=>keepN(smallC,'w'+i+c,40,()=>tint(IM.w,IM.wm,c,i*256,0,256,170,256,170)),ICON={bomb:0,star:1,drop:2,can:3,spill:4},iconImg=(n,c)=>keepN(smallC,'i'+n+c,40,()=>tint(IM.i,IM.im,c,ICON[n]*256,0,256,256,256,256));
 const isB=c=>c.startsWith('rgb')?'#'+c.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join(''):c;
 const figure=(c,skin,m,col,x,y,z,wep)=>{c.drawImage(heroImg(skin,m,col),x-z/2,y-z*.79,z,z);if(wep!=null)c.drawImage(toolImg(wep,col),x-z/2,y-z*.79,z,z)}; // (x,y)=足もと
 const headPic=(c,skin,m,col,x,y,r)=>{const i=heroImg(skin,m,col);c.drawImage(i,512*.255,512*.2,512*.49,512*.49,x-r,y-r,r*2,r*2)};
@@ -634,7 +634,7 @@ const CUT=.95,SPN={fountain:'大噴水',ball:'大玉ころがし',rain:'イン�
 const cutin=()=>{const {t,p}=G.cut,k=cv.width/VW,c=G.st.c[p.t-1],q=calm?1:1-(1-min(1,t/.16))**3,o=max(0,(t-CUT+.16)/.16),h=max(0,96*q*(1-o)),cy=CT+88;if(h<2)return;
   g.setTransform(k,0,0,k,0,0);g.save();g.translate(VW/2,cy);g.rotate(-.07);g.fillStyle=INK;g.fillRect(-VW,-h/2-5,VW*2,h+10);g.fillStyle=c;g.fillRect(-VW,-h/2,VW*2,h);
   g.beginPath();g.rect(-VW,-h/2,VW*2,h);g.save();g.clip();g.fillStyle=lite(c,.28);for(let i=0;i<9;i++){const w=60+i*37%90,x=((i*97+(calm?0:t*1500))%620)-310;g.beginPath();g.ellipse(x,-h/2+(i*41%96)/96*h,w,2+i%3*1.4,0,0,7);g.fill()}g.restore();
-  g.beginPath();g.rect(-VW,-h/2-80*q*(1-o),VW*2,h+80*q*(1-o));g.clip();figure(g,p.skin,'happy',c,-VW/2+78-(1-q)*170+(calm?0:t*14),h/2+44,205);g.restore();
+  g.beginPath();g.rect(-VW,-h/2-80*q*(1-o),VW*2,h+80*q*(1-o));g.clip();figure(g,p.skin,'go',c,-VW/2+80-(1-q)*170+(calm?0:t*14),h/2+18,200);g.restore();
   g.save();g.globalAlpha=1-o;g.translate(VW/2+70+(1-q)*200-(calm?0:t*10),cy);g.rotate(-.07);label(SPN[p.w.sp],0,12,30,'#fff',10);g.restore()};
 const backIn=()=>{const p=G.P[0],k=cv.width/VW;if(!G.on||!(p.dead>0)||!p.own)return;const x=clamp(p.x-cam.x,40,VW-40),y=clamp(p.y-cam.y,CT+60,VH-CB);g.setTransform(k,0,0,k,0,0);el(g,x,y,25,25,'rgb(36 26 46/.8)',0);g.lineWidth=5;g.lineCap='round';g.strokeStyle='#fff';g.beginPath();g.arc(x,y,25,-PI/2,-PI/2+2*PI*clamp(1-p.dead/RESPAWN,.01,1));g.stroke();label(Math.ceil(p.dead),x,y+9,26,'#fff',0.01)};
 const label=(s,x,y,z,c,w=z*.3)=>{g.font=`400 ${z}px "Dela Gothic One",sans-serif`;g.textAlign='center';g.lineJoin='round';g.lineWidth=w;g.strokeStyle=INK;g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
@@ -673,7 +673,7 @@ const face=(cn,skin,col,m)=>{const x=cn.getContext('2d'),w=cn.width;x.clearRect(
 // ---------- 画面の文字 ----------
 let callT;const call=(s,t=.8)=>{const e=$('call');e.textContent=s;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(callT);callT=setTimeout(()=>e.textContent='',t*1000)};
 const nameOf=p=>p.me?'あなた':p.nm||SKINS[p.skin][0];
-const feed=(a,b)=>{const e=document.createElement('div'),c=document.createElement('canvas');i=WEAPONS.indexOf(a.w),[X,Y,w,h]=TB[i],z=min(96/w,66/h);c.className='w';c.width=96;c.height=66;c.getContext('2d').drawImage(toolImg(i,G.st.c[a.t-1]),X,Y,w,h,48-w*z/2,33-h*z/2,w*z,h*z);
+const feed=(a,b)=>{const e=document.createElement('div'),c=document.createElement('canvas'),i=WEAPONS.indexOf(a.w);c.className='w';c.width=96;c.height=66;c.getContext('2d').drawImage(wepImg(i,G.st.c[a.t-1]),0,1,96,64);
   for(const p of [a,b]){const h=document.createElement('canvas');h.width=h.height=78;face(h,p.skin,G.st.c[p.t-1],p===a?'happy':'sad');e.append(h);if(p.me||p.uid){const n=document.createElement('span');n.textContent=nameOf(p);n.style.color=lite(G.st.c[p.t-1],.6);e.append(n)}if(p===a)e.append(c)}if(a.me||b.me)e.className='me';const f=$('feed');f.append(e);while(f.children.length>3)f.firstChild.remove();setTimeout(()=>e.remove(),2600)};
 const comboTxt=l=>$('combo').textContent=l?'コンボ '+l+(l===5?' 最大！':''):'';
 const pct=t=>cnt[t]/total*100,f1=v=>v.toFixed(1);
@@ -751,7 +751,7 @@ const menu=()=>{const w=save.wins,i=RANKS.findIndex(r=>r[0]>save.pts),nx=RANKS[i
   $('rank').innerHTML=`<b>${rankOf(save.pts)}</b>${nx?`あと${nx[0]-save.pts}点で${nx[1]}`:'最高ランク！'}<span><i style="width:${nx?(save.pts-lo)/(nx[0]-lo)*100:100}%"></i></span>`;
   const k=SKINS[look][1]-w;$('sname').textContent=k>0?`あと${k}勝で仲間入り`:SKINS[look][0];
   $('weps').innerHTML=WEAPONS.map((x,i)=>{const k=x.win-w;return `<button id="wep${i}" aria-label="${x.n}" aria-pressed="${save.wep===i}" ${k>0?'disabled':''}><canvas width="240" height="150"></canvas>${k>0?`あと${k}勝`:['てっぽう','モップ','ストロー','バケツ'][i]}</button>`}).join('');
-  [...$('weps').children].forEach((b,i)=>{const c=b.firstChild,x=c.getContext('2d'),sel=save.wep===i;const [bx,by,bw,bh]=TB[i],q=min(212/bw,132/bh);x.drawImage(toolImg(i,G.st.c[0]),bx,by,bw,bh,120-bw*q/2,75-bh*q/2,bw*q,bh*q);
+  [...$('weps').children].forEach((b,i)=>{const c=b.firstChild,x=c.getContext('2d'),sel=save.wep===i;x.drawImage(wepImg(i,G.st.c[0]),13,4,214,142);
     if(b.disabled){x.globalCompositeOperation='source-in';x.fillStyle='#a37f00';x.fillRect(0,0,240,150)}
     b.onclick=()=>{save.wep=i;keep();audio();tone(660,.07,.1);heroC.pop=performance.now()+500;menu();$('wep'+i).focus({preventScroll:true})}});
   $('desc').textContent=WEAPONS[save.wep].d;$('bars').innerHTML=['塗り','強さ','距離'].map((n,i)=>`${n}<i style="--v:${STAT[save.wep][i]*20}%"></i>`).join('')};
