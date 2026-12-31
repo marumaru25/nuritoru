@@ -1058,16 +1058,25 @@ const PADS=[['stick','スティック'],['dive','もぐる'],['bomb','サブ'],[
 const layout=()=>{const A=$('app'),aw=A.clientWidth,ah=A.clientHeight;for(const [i] of PADS){const e=$(i),v=save.lay&&save.lay[i],q=e.style;q.left=q.right=q.bottom=q.scale='';if(!v||!isFinite(v.x+v.y))continue;
     const w=e.offsetWidth,k=laySize(i),m=w*k/2+5,L=(i==='stick')!==!!save.left;q[L?'right':'left']='auto';q[L?'left':'right']=clamp(v.x,m,max(m,aw-m))-w/2+'px';q.bottom=clamp(v.y,m,max(m,ah-(i==='stick'?120:0)-m))-w/2+'px';q.scale=k}};
 const release=()=>{inp.x=inp.y=0;inp.dive=false;inp.keys={};sid=null;$('stick').style.transform='';$('knob').style.transform='';$('dive').classList.remove('on')};
-let sid=null,ox=0,oy=0;
+let sid=null,ox=0,oy=0,byTouch=false,later=null;
 const home0=()=>$('stick').style.transform='';
-const down=e=>{if(sid!==null||e.target.closest('button'))return;e.preventDefault();sid=e.pointerId;ox=e.clientX;oy=e.clientY;try{e.currentTarget.setPointerCapture(sid)}catch(_){}
+// isPrimary=ほかに指がない。前の指をはなした合図が届いていないので、新しい指に切りかえる
+const down=e=>{if(e.target.closest('button'))return;if(sid!==null&&!e.isPrimary){later=e;return}e.preventDefault();sid=e.pointerId;byTouch=e.pointerType==='touch';later=null;inp.x=inp.y=0;$('knob').style.transform='';ox=e.clientX;oy=e.clientY;try{$('stage').setPointerCapture(sid)}catch(_){}
   const r=$('stick').getBoundingClientRect(),a=$('app').getBoundingClientRect(),k=laySize('stick'),m=r.width/2+3,x=clamp(ox,a.left+m,a.right-m),y=clamp(oy,a.top+120,a.bottom-m);$('stick').style.transform=`translate(${(x-r.left-r.width/2)/k}px,${(y-r.top-r.height/2)/k}px)`};
-const drag=e=>{if(e.pointerId!==sid)return;let x=e.clientX-ox,y=e.clientY-oy,d=hypot(x,y),q=laySize('stick'),m=40*q;if(d>m){ox+=x*(1-m/d);oy+=y*(1-m/d);x*=m/d;y*=m/d;d=m}
+const drag=e=>{if(sid===null&&e.buttons&1&&G.mode==='game'&&!$('app').dataset.v)down(e);if(e.pointerId!==sid)return;let x=e.clientX-ox,y=e.clientY-oy,d=hypot(x,y),q=laySize('stick'),m=40*q;if(d>m){ox+=x*(1-m/d);oy+=y*(1-m/d);x*=m/d;y*=m/d;d=m}
   $('knob').style.transform=`translate(${x/q*.8}px,${y/q*.8}px)`;if(d<6){inp.x=inp.y=0}else{const k=min(1,d/24/q)/d;inp.x=x*k;inp.y=y*k}};
 const up=e=>{if(e.pointerId!==sid)return;sid=null;inp.x=inp.y=0;home0();$('knob').style.transform=''};
 for(const i of ['stage']){const t=$(i);t.addEventListener('pointerdown',down);t.addEventListener('pointermove',drag);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);t.addEventListener('lostpointercapture',up)}
-const db=$('dive');db.addEventListener('pointerdown',e=>{e.preventDefault();inp.dive=true;db.classList.add('on');try{db.setPointerCapture(e.pointerId)}catch(_){}if(G.on)tone(500,.12,.08,'sine',180)});
-for(const t of ['pointerup','pointercancel','lostpointercapture'])db.addEventListener(t,()=>{inp.dive=false;db.classList.remove('on')});
+// 「はなした」の合図が届かないことがあるので、画面にのこっている指を毎回たしかめて、固まらないようにする
+const fingers=e=>{const on=[...e.touches].map(t=>t.target),n=on.filter(t=>$('stage').contains(t)&&!t.closest('button')).length;
+  if(sid!==null&&byTouch){if(!n)up({pointerId:sid});else if(n===1&&later&&e.type==='touchstart')sid=null,down(later)}later=null;
+  if(diveT&&!on.some(t=>db.contains(t)))undive()};
+for(const t of ['touchstart','touchend','touchcancel'])addEventListener(t,fingers,{passive:true});
+$('stage').addEventListener('touchstart',e=>{if(e.cancelable&&!e.target.closest('button'))e.preventDefault()},{passive:false});
+addEventListener('blur',()=>release());addEventListener('pagehide',()=>release());
+let diveT=false;const undive=()=>{inp.dive=diveT=false;db.classList.remove('on')};
+const db=$('dive');db.addEventListener('pointerdown',e=>{e.preventDefault();inp.dive=true;diveT=e.pointerType==='touch';db.classList.add('on');try{db.setPointerCapture(e.pointerId)}catch(_){}if(G.on)tone(500,.12,.08,'sine',180)});
+for(const t of ['pointerup','pointercancel','lostpointercapture'])db.addEventListener(t,undive);
 const act=f=>{if(G.on&&!G.paused)f(G.P[0])};
 $('bomb').addEventListener('pointerdown',e=>{e.preventDefault();act(bomb)});$('sp').addEventListener('pointerdown',e=>{e.preventDefault();act(special)});
 const KEYS={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};
