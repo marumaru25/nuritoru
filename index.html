@@ -39,7 +39,7 @@ button:disabled{opacity:.45;box-shadow:none}
 
 <style>
 #play{pointer-events:none}#play button{pointer-events:auto}
-[data-v=home] #play,[data-v=online] #play,[data-v=lobby] #play,[data-v=vsel] #play,[data-v=howto] #play{visibility:hidden}
+[data-v=home] #play,[data-v=online] #play,[data-v=lobby] #play,[data-v=vsel] #play,[data-v=howto] #play,[data-v=set] #play{visibility:hidden}
 [data-v=res] #hurt,[data-v=res] #ctl,[data-v=judge] #ctl,[data-v=res] #feed{visibility:hidden}
 #hurt{pointer-events:none;opacity:0;background:radial-gradient(farthest-side,transparent 80%,var(--b) 150%);transition:opacity .15s}
 #hud{position:absolute;top:8px;left:8px;right:60px;height:40px;display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 3px var(--ink)}
@@ -91,10 +91,11 @@ button:disabled{opacity:.45;box-shadow:none}
 <style>
 #home{display:flex;flex-direction:column;padding:10px 14px 18px}
 #top{display:flex;align-items:center;gap:10px;height:46px}
-#rank{margin:0;flex:1;line-height:1.25}
-#rank b{font:400 20px/1.1 var(--disp);margin-right:6px}
-#rank span{display:block;height:8px;border-radius:4px;background:rgb(36 26 46/.2);margin-top:4px;max-width:190px;overflow:hidden}
+#rank{margin:0;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 9px;align-items:center}#rank small{grid-column:1/-1;font-size:14px;line-height:18px;white-space:nowrap}
+#rank b{font:400 20px/1.2 var(--disp)}
+#rank span{display:block;height:8px;border-radius:4px;background:rgb(36 26 46/.2);max-width:150px;overflow:hidden}
 #rank i{display:block;height:100%;background:var(--ink);border-radius:4px}
+#gear{width:46px;padding:0;border-radius:50%;display:grid;place-items:center}
 #help{width:46px;padding:0;border-radius:50%;font:400 21px/1 var(--disp)}
 #home h1{flex:none;height:calc(min(100vw,66vh)*.23);margin:0;text-indent:-999em;overflow:hidden}
 #pick{flex:1;min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}
@@ -129,7 +130,7 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(max-height:640px){#kit{margin-top:4px}#kit button{min-height:44px}#info{height:114px;margin:0 0 8px}#weps button{grid-template-rows:42px 28px}#weps canvas{height:42px}#home{padding-bottom:12px}.big{min-height:54px}}
 </style>
 <div id="home" class="over">
-  <div id="top"><p id="rank"></p><button id="help" aria-label="あそびかた">？</button></div>
+  <div id="top"><p id="rank"></p><button id="gear" aria-label="せってい"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor"><circle cx="13" cy="13" r="6.2" stroke-width="4.6"/><circle cx="13" cy="13" r="10" stroke-width="4" stroke-dasharray="3.93 3.93"/></svg></button><button id="help" aria-label="あそびかた">？</button></div>
   <h1>ヌリトル</h1>
   <div id="pick"><button id="sL" aria-label="前のキャラ">◀</button><div id="mid"><canvas id="hero"></canvas><div id="sname"></div></div><button id="sR" aria-label="次のキャラ">▶</button></div>
   <div id="kit"></div>
@@ -168,6 +169,11 @@ button:disabled{opacity:.45;box-shadow:none}
 .card #rivals button{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:0;overflow:hidden;text-align:left;min-height:84px;align-items:center}
 #rivals canvas{width:86px;height:84px;display:block}
 #rivals b{display:block;font:400 20px/1.2 var(--disp)}#rivals span{display:block;line-height:1.3}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center}#vsel .row{grid-template-columns:auto minmax(0,1fr)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:14px;background:#ece5d6}
+.card .seg button{background:none;box-shadow:none;min-height:44px;padding:0 4px;border-radius:10px;transform:none}.card .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+[data-left] #stick{left:auto;right:24px}[data-left] #dive{right:auto;left:16px}[data-left] #bomb{right:auto;left:130px}[data-left] #sp{right:auto;left:92px}[data-left] #combo{left:auto;right:16px}
+@media(max-width:360px){#stick{left:9px;width:110px;height:110px}[data-left] #stick{right:9px}#knob{inset:25px}.row{grid-template-columns:84px minmax(0,1fr);gap:6px}.card .seg button{padding:0;white-space:nowrap}}
 #msg{min-height:24px}
 #code{font:400 50px/1 var(--disp);letter-spacing:.06em;text-align:center}
 .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -175,6 +181,8 @@ button:disabled{opacity:.45;box-shadow:none}
 .teams li{background:#fff;border-radius:9px;padding-right:8px;height:36px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:4px}
 .teams li canvas{width:36px;height:36px;flex:none}
 .teams li.cpu{background:rgb(255 255 255/.35);padding-left:12px}.teams li.me{box-shadow:0 0 0 3px var(--ink)}
+#exit{grid-column:1/-1}#lobby .half button{padding:6px 2px;white-space:nowrap}
+@media(max-height:640px){#lobby .card{padding:12px 16px;gap:8px}#lobby .half{gap:7px}#lobby #code{font-size:38px}#lobby .teams li{height:32px;line-height:32px}#lobby .teams li canvas{width:32px;height:32px}#lobby .big{min-height:52px}}
 #wait{font:400 18px/1.3 var(--disp);min-height:24px}
 #wipe{pointer-events:none;top:-17%;height:140%;color:var(--a);transform:translateY(-101%);z-index:20}
 #wipe svg{display:block;width:100%;height:100%}
@@ -183,7 +191,7 @@ button:disabled{opacity:.45;box-shadow:none}
 @keyframes wout{from{transform:none}to{transform:translateY(101%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<div id="vsel" class="over modal" hidden><div class="card"><h2>だれと練習する？</h2><div id="rivals"></div><button id="vBack">もどる</button></div></div>
+<div id="vsel" class="over modal" hidden><div class="card"><h2>CPUと練習</h2><div class="row"><span>強さ</span><div class="seg" data-k="lv"></div></div><div id="rivals"></div><button id="vBack">もどる</button></div></div>
 
 <div id="res" class="over modal" hidden><div class="card">
   <div id="rh"><canvas id="rc" width="228" height="228"></canvas><h2 id="rt"></h2></div><div id="vs"><div class="l"></div><div class="m"></div></div>
@@ -204,7 +212,7 @@ button:disabled{opacity:.45;box-shadow:none}
   <div class="teams"><ul id="t1"></ul><ul id="t2"></ul></div>
   <p id="wait" role="status"></p>
   <button class="big" id="begin">はじめる！</button>
-  <div class="half"><button id="swap">チーム変更</button><button id="stg"></button><button id="inv">友だちをさそう</button><button id="exit">部屋を出る</button></div>
+  <div class="half"><button id="swap">チーム変更</button><button id="stg"></button><button id="len"></button><button id="inv">友だちをさそう</button><button id="exit">部屋を出る</button></div>
 </div></div>
 
 <div id="howto" class="over modal" hidden><div class="card">
@@ -220,7 +228,15 @@ button:disabled{opacity:.45;box-shadow:none}
 </div></div>
 
 <div id="pmenu" class="over modal" hidden><div class="card">
-  <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button id="snd"></button><button id="quit">ホームにもどる</button>
+  <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button id="pset">せってい</button><button id="quit">ホームにもどる</button>
+</div></div>
+<div id="set" class="over modal" hidden><div class="card">
+  <h2>せってい</h2>
+  <div class="row"><span>スティック</span><div class="seg" data-k="left"></div></div>
+  <div class="row"><span>画面のゆれ</span><div class="seg" data-k="shake"></div></div>
+  <div class="row" id="vibR"><span>振動</span><div class="seg" data-k="vib"></div></div>
+  <div class="row"><span>音</span><div class="seg" data-k="mute"></div></div>
+  <button class="big" id="setOk">もどる</button>
 </div></div>
 <div id="wipe"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 14Q12 11 25 14T50 14T75 14T100 14V122q-4 4-8 0v8q-4 5-8 0v-9q-5-4-10 1v12q-4.5 6-9 0v-13q-5-4-10 0v5q-4 5-8 0v-6q-6-4-11 1v15q-4.5 6-9 0v-16q-5-4-9 0v7q-4 5-8 0v-8q-5-4-10 2z"/></svg></div>
 <style>#ld{z-index:30;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;font:400 18px/1.4 var(--disp);text-align:center}#ld div{width:210px;height:22px;border-radius:11px;background:var(--paper);overflow:hidden;box-shadow:0 0 0 3px var(--ink)}#ld i{display:block;height:100%;background:var(--a);transform-origin:left;transform:scaleX(0);transition:transform .2s}</style>
@@ -235,7 +251,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let Q=1,VH=640,PXW=390,CB=170,CT=66; // 見える高さ、画面の幅(px)、操作ボタンと上の表示でかくれる高さ
 // ---------- ゲームの数字（ここを変えると手ざわりが変わる） ----------
-const TIME=60,RUSH=15,HIDE=5,SPEED=120,RESPAWN=2.2,SP_NEED=6500;
+let TIME=60,RUSH=15;const setT=n=>{TIME=n;RUSH=n<60?10:15},lenOf=m=>[30,60,90].includes(m&&m.len)?m.len:60; // 試合時間（友だちの部屋だけ変えられる）
+const HIDE=5,SPEED=120,RESPAWN=2.2,SP_NEED=6500;
 // y=役割の札、d=説明、p=コツ
 // sb=おすすめのサブ、sp=おすすめの必殺（どちらも番号。ホームで変えられる）
 const WEAPONS=[
@@ -243,17 +260,17 @@ const WEAPONS=[
  {n:'おおモップ',s:'モップ',y:'塗り',d:'歩くだけで太い道を塗る。敵にぶつけても強い',p:'角から飛びだしてぶつけよう',win:0,st:[5,3,1],mop:1,range:26,dmg:70,ink:14,hp:175,sb:7,sp:1},
  {n:'ロングストロー',s:'ストロー',y:'攻撃',d:'細くて長い一発。当たると大ダメージ',p:'遠くからまっすぐねらおう',win:1,st:[2,5,5],cd:.7,v:640,range:205,dmg:85,ink:14,end:19,trail:11,spread:.02,n1:1,sb:10,sp:2,hp:115},
  {n:'どばどばバケツ',s:'どばどば',y:'攻撃',d:'目の前にどばっとまく。近いほど強い',p:'敵のすぐそばまで近づこう',win:3,st:[3,4,3],cd:.62,v:270,range:92,dmg:22,ink:13,end:11,trail:6,spread:.5,n1:7,sb:2,sp:3,hp:130},
- {n:'シャボンガン',s:'シャボン',y:'きほん',d:'ふわふわ進む泡を撃つ。かべではね返る',p:'せまい道で使うと強い',win:4,st:[4,3,3],cd:.42,v:210,range:112,dmg:62,ink:7,end:28,trail:0,spread:.22,n1:1,bub:1.25,sb:3,sp:4,hp:125},
- {n:'おえかきブラシ',s:'おえかき',y:'塗り',d:'足が速く、走った所に道を塗る',p:'敵のいない所を塗ろう',win:6,st:[4,2,1],mop:1,range:26,dmg:52,ink:11,wid:15,spd:1.28,hp:140,sb:6,sp:5},
- {n:'ヨーヨー',s:'ヨーヨー',y:'攻撃',d:'投げるともどってくる。行きと帰りで2回当たる',p:'ならんだ敵をまとめてねらおう',win:9,st:[3,4,4],cd:.7,v:300,range:118,dmg:44,ink:10.5,end:15,trail:12,spread:0,n1:1,yo:.62,sb:5,sp:6,hp:135},
- {n:'ガチャガチャ',s:'ガチャ',y:'攻撃',d:'一気に13連射して、少し休む',p:'休む間はもぐってかくれよう',win:5,st:[4,3,4],cd:.055,burst:13,rest:.8,v:360,range:132,dmg:21,ink:1.7,end:12,trail:7,spread:.11,n1:1,sb:4,sp:17,hp:130},
- {n:'ふたごスポイト',s:'ふたご',y:'きほん',d:'2本で連射。動きながら「もぐる」で、すべってよける',p:'うたれたら横にすべろう',win:7,st:[3,3,2],cd:.085,v:310,range:84,dmg:21,ink:2.2,end:11,trail:7,spread:.1,n1:1,twin:7,roll:1,sb:13,sp:15,hp:125},
- {n:'ひらひらかさ',s:'かさ',y:'守り',d:'広がるインク。向いているほうの攻撃をかさで防ぐ',p:'敵のほうを向いて進もう',win:8,st:[3,3,2],cd:.55,v:270,range:86,dmg:20,ink:10,end:12,trail:7,spread:.3,n1:5,guard:110,sb:8,sp:8,hp:120},
- {n:'クラッカー',s:'クラッカー',y:'攻撃',d:'ゆっくり撃つ。飛んだ先でパンとはじける',p:'近くではじけても当たる',win:10,st:[3,4,3],cd:.62,v:260,range:106,dmg:60,ink:10,end:16,trail:9,spread:.03,n1:1,blast:31,bdmg:62,sb:9,sp:7,hp:125},
- {n:'パチンコ',s:'パチンコ',y:'塗り',d:'3つ同時に飛ぶ。落ちた所があとからはじける',p:'敵の通り道をふさごう',win:12,st:[4,3,4],cd:.68,v:420,range:142,dmg:27,ink:13,end:11,trail:6,spread:.17,fan:1,n1:3,late:1,sb:12,sp:19,hp:120},
- {n:'まどふきスイスイ',s:'まどふき',y:'攻撃',d:'ふるたびに、横に広いインクの波が飛ぶ',p:'横に逃げる敵にも当たる',win:14,st:[4,4,3],cd:.56,v:330,range:104,dmg:58,ink:10,end:13,trail:0,spread:.02,n1:1,wave:19,sb:1,sp:13,hp:130},
+ {n:'シャボンガン',s:'シャボン',y:'きほん',d:'ふわふわ進む泡を撃つ。かべではね返る',p:'せまい道で使うと強い',win:3,st:[4,3,3],cd:.42,v:210,range:112,dmg:62,ink:7,end:28,trail:0,spread:.22,n1:1,bub:1.25,sb:3,sp:4,hp:125},
+ {n:'おえかきブラシ',s:'おえかき',y:'塗り',d:'足が速く、走った所に道を塗る',p:'敵のいない所を塗ろう',win:5,st:[4,2,1],mop:1,range:26,dmg:52,ink:11,wid:15,spd:1.28,hp:140,sb:6,sp:5},
+ {n:'ヨーヨー',s:'ヨーヨー',y:'攻撃',d:'投げるともどってくる。行きと帰りで2回当たる',p:'ならんだ敵をまとめてねらおう',win:7,st:[3,4,4],cd:.7,v:300,range:118,dmg:44,ink:10.5,end:15,trail:12,spread:0,n1:1,yo:.62,sb:5,sp:6,hp:135},
+ {n:'ガチャガチャ',s:'ガチャ',y:'攻撃',d:'一気に13連射して、少し休む',p:'休む間はもぐってかくれよう',win:4,st:[4,3,4],cd:.055,burst:13,rest:.8,v:360,range:132,dmg:21,ink:1.7,end:12,trail:7,spread:.11,n1:1,sb:4,sp:17,hp:130},
+ {n:'ふたごスポイト',s:'ふたご',y:'きほん',d:'2本で連射。動きながら「もぐる」で、すべってよける',p:'うたれたら横にすべろう',win:5,st:[3,3,2],cd:.085,v:310,range:84,dmg:21,ink:2.2,end:11,trail:7,spread:.1,n1:1,twin:7,roll:1,sb:13,sp:15,hp:125},
+ {n:'ひらひらかさ',s:'かさ',y:'守り',d:'広がるインク。向いているほうの攻撃をかさで防ぐ',p:'敵のほうを向いて進もう',win:6,st:[3,3,2],cd:.55,v:270,range:86,dmg:20,ink:10,end:12,trail:7,spread:.3,n1:5,guard:110,sb:8,sp:8,hp:120},
+ {n:'クラッカー',s:'クラッカー',y:'攻撃',d:'ゆっくり撃つ。飛んだ先でパンとはじける',p:'近くではじけても当たる',win:7,st:[3,4,3],cd:.62,v:260,range:106,dmg:60,ink:10,end:16,trail:9,spread:.03,n1:1,blast:31,bdmg:62,sb:9,sp:7,hp:125},
+ {n:'パチンコ',s:'パチンコ',y:'塗り',d:'3つ同時に飛ぶ。落ちた所があとからはじける',p:'敵の通り道をふさごう',win:8,st:[4,3,4],cd:.68,v:420,range:142,dmg:27,ink:13,end:11,trail:6,spread:.17,fan:1,n1:3,late:1,sb:12,sp:19,hp:120},
+ {n:'まどふきスイスイ',s:'まどふき',y:'攻撃',d:'ふるたびに、横に広いインクの波が飛ぶ',p:'横に逃げる敵にも当たる',win:10,st:[4,4,3],cd:.56,v:330,range:104,dmg:58,ink:10,end:13,trail:0,spread:.02,n1:1,wave:19,sb:1,sp:13,hp:130},
  {n:'パッチンホチキス',s:'ホチキス',y:'攻撃',d:'パパパッと3連発。全部当てると大ダメージ',p:'正面の敵をねらおう',win:2,st:[3,4,4],cd:.05,burst:3,rest:.3,v:420,range:136,dmg:34,ink:3.6,end:12,trail:8,spread:.025,n1:1,sb:14,sp:33,hp:125},
- {n:'どかんやかん',s:'やかん',y:'攻撃',d:'ゆっくり撃つ重い玉。落ちた所で大きくはじける',p:'敵が集まった所に強い',win:13,st:[4,5,4],cd:.95,v:235,range:136,dmg:55,ink:16,end:16,trail:10,spread:.03,n1:1,blast:39,bdmg:88,sb:15,sp:32,hp:135}];
+ {n:'どかんやかん',s:'やかん',y:'攻撃',d:'ゆっくり撃つ重い玉。落ちた所で大きくはじける',p:'敵が集まった所に強い',win:9,st:[4,5,4],cd:.95,v:235,range:136,dmg:55,ink:16,end:16,trail:10,spread:.03,n1:1,blast:39,bdmg:88,sb:15,sp:32,hp:135}];
 // サブ。f=投げたときの動き（t=投げる、p=置く）。t の数字は BT の番号
 const SUBS=[
  {n:'まんまるばくだん',s:'ばくだん',y:'攻撃',d:'前に投げて、すぐドカン。使いやすい',p:'まよったらこれ',ink:50,t:0},
@@ -316,9 +333,9 @@ const BT=[{r:38,d:115,f:.18,i:0},{r:52,d:140,f:.95,i:1},{r:28,d:62,f:0,i:2},{r:2
 const TOOL={zooka:{v:430,range:250,end:34,trail:17,dmg:120,n1:1,blast:46,bdmg:70},jet:{v:360,range:165,end:20,trail:0,dmg:60,n1:1,blast:40,bdmg:65},crab:{v:360,range:150,end:12,trail:8,dmg:21,n1:1}};
 const SKINS=[['ねこ',0],['うさぎ',0],['くま',5],['ひよこ',8]];
 const RIVALS=[
- {n:'どろんこ団',d:'のんびり。ジャンプ台と風船',skill:.25,c:['#ff3f7a','#00a99b'],floor:['#e6dfd0','#d3cab7'],type:0,walls:[[246,384,108,48],[96,216,84,30],[408,264,48,84],[270,204,60,30],[60,372,60,36]]},
- {n:'しましま組',d:'塗るのが速い。ダッシュ床と風船',skill:.55,c:['#ff6a13','#2c5bff'],floor:['#d9b98c','#c7a272'],type:1,walls:[[270,393,60,30],[150,180,30,168],[288,216,30,108],[420,216,84,30],[60,420,90,27]]},
- {n:'まよなか隊',d:'強敵。ワープ缶とジャンプ台',skill:.8,c:['#8b3dff','#17a344'],floor:['#c9d0d6','#b4bdc5'],type:2,walls:[[90,168,120,30],[330,180,30,120],[456,252,84,30],[66,330,30,96],[180,354,96,27]]}];
+ {n:'どろんこ団',d:'ジャンプ台と風船',skill:.25,c:['#ff3f7a','#00a99b'],floor:['#e6dfd0','#d3cab7'],type:0,walls:[[246,384,108,48],[96,216,84,30],[408,264,48,84],[270,204,60,30],[60,372,60,36]]},
+ {n:'しましま組',d:'ダッシュ床と風船',skill:.55,c:['#ff6a13','#2c5bff'],floor:['#d9b98c','#c7a272'],type:1,walls:[[270,393,60,30],[150,180,30,168],[288,216,30,108],[420,216,84,30],[60,420,90,27]]},
+ {n:'まよなか隊',d:'ワープ缶とジャンプ台',skill:.8,c:['#8b3dff','#17a344'],floor:['#c9d0d6','#b4bdc5'],type:2,walls:[[90,168,120,30],[330,180,30,120],[456,252,84,30],[66,330,30,96],[180,354,96,27]]}];
 // しかけ。1つ書くと、反対側にも点対称でもう1つできる。j=ジャンプ台(x,y→行き先) d=ダッシュ床(x,y,上下) w=ワープ缶 b=インク風船
 const GIMS=[[['b',60,300],['b',215,330],['j',255,505,255,335],['j',520,650,400,500]],[['d',225,500,-1],['d',545,560,-1],['b',240,350],['b',50,330]],[['w',45,470],['j',345,530,345,395],['b',290,340],['b',130,270]]];
 const RANKS=[[0,'しずく'],[60,'こさめ'],[150,'にわかあめ'],[280,'どしゃぶり'],[450,'たいふう'],[700,'にじ']];
@@ -327,7 +344,7 @@ const NET={b:null,uid:'',code:null,k:'',mem:{},meta:{},info:{},m:null,live:false
 
 // ---------- 保存 ----------
 const KEY='nuritoru-v1';
-let save={pts:0,wins:0,games:0,streak:0,best:0,skin:0,wep:0,kit:{},riv:0,mute:false,how:false,rec:[[0,0],[0,0],[0,0]],name:'',onl:[0,0]};
+let save={pts:0,wins:0,games:0,streak:0,best:0,skin:0,wep:0,kit:{},riv:0,lv:null,left:false,shake:2,vib:true,mute:false,how:false,rec:[[0,0],[0,0],[0,0]],name:'',onl:[0,0]};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const kitOf=w=>{const k=save.kit&&save.kit[w]||[],q=WEAPONS[w];return [SUBS[k[0]]?k[0]:q.sb,SPECIALS[k[1]]?k[1]:q.sp]},packW=(w,k)=>w+100*(k[0]+1)+10000*(k[1]+1);
@@ -425,7 +442,7 @@ const drawInk=()=>{const s=G.st;
 // ---------- 試合 ----------
 const G={gim:[],st:RIVALS[0],P:[],shots:[],bombs:[],subs:[],fx:[],txt:[],zones:[],walls:[],t:TIME,clock:0,on:false,mode:'demo',cd:0};
 const cam={x:0,y:0,z:1};
-const bump=n=>{if(!calm)G.shk=max(G.shk||0,n)};
+const bump=n=>{if(!calm)G.shk=max(G.shk||0,n*save.shake/2)};
 const camTo=(dt,snap)=>{let x,y,z=1;const p=G.P[0];
   if(G.mode==='judge'){z=max(W/VW,H/(VH-CT-14))*1.02;x=(W-VW*z)/2;y=-CT*z*.72}
   else if(G.mode==='demo'){z=W/VW;x=0;y=-58*z*VW/PXW;snap=true}
@@ -438,7 +455,7 @@ const rkit=()=>[floor(random()*SUBS.length),floor(random()*SPECIALS.length)];
 const mk=(t,i,skin,wep,me,kit)=>({t,i,sb:SUBS[(kit||(kit=rkit()))[0]],sk:SPECIALS[kit[1]].k,form:'',buff:0,mark:0,blind:0,slow:0,bar:0,arm:0,armT:0,sh:WEAPONS[wep].guard||0,sht:0,rl:0,bn:0,id:(t-1)*4+i,own:true,uid:'',nm:'',smp:[],lx:0,ly:0,skin,w:WEAPONS[wep],me,...spawn(t,i),vx:0,vy:0,fx:0,fy:t===1?-1:1,ax:0,ay:t===1?-1:1,hp:WEAPONS[wep].hp,ink:100,sp:0,cool:0,hurt:9,inv:0,dead:0,dive:false,sub:false,
   paint:0,ko:0,down:0,combo:0,comboT:0,cl:0,chain:0,chainT:0,walk:0,spOn:0,wd:0,mv:[0,0],ai:{re:0,T:null,stuck:0,str:1,lx:0,ly:0,eng:0}});
 const setup=(demo,net)=>{if(!net)NET.flip=false;
-  const s=G.st=net?{...RIVALS[net.riv],c:NET.flip?[...RIVALS[net.riv].c].reverse():RIVALS[net.riv].c}:RIVALS[save.riv];own.fill(0);block.fill(0);tex.fill(0);cellK.fill(-1);
+  const s=G.st=net?{...RIVALS[net.riv],c:NET.flip?[...RIVALS[net.riv].c].reverse():RIVALS[net.riv].c}:{...RIVALS[save.riv],skill:[.25,.55,.8][save.lv]};own.fill(0);block.fill(0);tex.fill(0);cellK.fill(-1);
   G.walls=s.walls.flatMap(w=>{const m=[W-w[0]-w[2],H-w[1]-w[3],w[2],w[3]];return m[0]===w[0]&&m[1]===w[1]?[w]:[w,m]});
   for(const w of G.walls)for(let j=floor(w[1]/C);j<(w[1]+w[3])/C;j++)for(let i=floor(w[0]/C);i<(w[0]+w[2])/C;i++)block[j*GW+i]=1;
   total=block.reduce((a,b)=>a+!b,0);cnt[0]=total;cnt[1]=cnt[2]=0;
@@ -476,7 +493,7 @@ const wallD=(s,x,y)=>{const a=x-s.x,b=y-s.y,u=clamp(a*-s.ay+b*s.ax,-36,36);retur
 const hurt=(e,d,by)=>{if(e.dead||e.air||e.inv>0)return;d=guard(e,d,by);if(!d)return;e.hp-=d;e.hurt=0;if(e.me)tone(170,.08,.14,'sawtooth',90);
   if(e.hp<=0){e.dead=e.buff>0?1.1:RESPAWN;e.form='';e.mark=e.slow=e.bar=e.arm=0;e.down++;e.combo=e.cl=0;e.sub=false;e.spOn=0;e.air=null;e.hz=e.push=0;ev('k',e.id,by.id);ko(e,by);
     if(e.me){comboTxt(0);tone(300,.4,.2,'sawtooth',60);call(by.nm&&by.uid?by.nm+'に\nやられた…':'やられた…',1.1)}}};
-const ko=(e,by)=>{if(by.me||e.me)bump(e.me?8:6);splat(e.x,e.y,by.t,26,150);G.fx.push({soul:1,x:e.x,y:e.y,vx:0,vy:0,l:1.2,c:G.st.c[e.t-1]});feed(by,e);if(by.me||e.me)try{navigator.vibrate?.(by.me?30:80)}catch(_){}
+const ko=(e,by)=>{if(by.me||e.me)bump(e.me?8:6);splat(e.x,e.y,by.t,26,150);G.fx.push({soul:1,x:e.x,y:e.y,vx:0,vy:0,l:1.2,c:G.st.c[e.t-1]});feed(by,e);if(save.vib&&(by.me||e.me))try{navigator.vibrate?.(by.me?30:80)}catch(_){}
   noise(.25,.2,700);if(!by.own)return;
   by.ko++;by.chain=by.chainT>0?by.chain+1:1;by.chainT=5;by.sp=min(SP_NEED,by.sp+700);stamp(e.x,e.y,38*Math.sqrt(rushK()),by.t,by);
   if(by.me){say(e.x,e.y-20,by.chain>1?by.chain+'れんぞく！':'たおした！','#ffe14d');tone(520,.1,.18,'square',780);setTimeout(()=>tone(780*(1+by.chain*.12),.2,.18,'square',1200),80)}};
@@ -641,7 +658,7 @@ const joinRoom=async code=>{const m=await wait(NET.b.get('rooms/N'+code+'/meta')
 const openRooms=async()=>Object.entries(await wait(NET.b.get('rooms/NLIST/members'),9000)||{}).filter(([u,x])=>u!==NET.uid&&x&&/^\d{4}$/.test(x.c)&&x.n<8&&now0()-x.t<12000).map(e=>e[1]).sort((a,b)=>b.n-a.n);
 const random1=async()=>{for(const r of await openRooms())try{await joinRoom(r.c);return}catch(e){}await create(true)};
 // 1秒ごとの見張り（だれでも部屋の自動スタートと一覧）
-const watch=async()=>{if(!NET.code)return;lobby();if(!isHost())return;const m=NET.meta,n=order().length,t=now0(),busy=m.match&&t<m.match.start+TIME*1000+6000;
+const watch=async()=>{if(!NET.code)return;lobby();if(!isHost())return;const m=NET.meta,n=order().length,t=now0(),busy=m.match&&t<m.match.start+lenOf(m.match)*1000+6000;
   if(!NET.pub)return;
   NET.b.set('rooms/NLIST/members/'+NET.uid,{c:NET.code,n,t});if(!NET.listed){NET.listed=true;NET.b.drop('rooms/NLIST/members/'+NET.uid)}
   if(busy)return;
@@ -652,8 +669,8 @@ const begin=()=>{if(!NET.code||!isHost()||NET.sent&&Date.now()-NET.sent<3000)ret
   const T=[[],[]],h=order().slice(0,8);for(const u of h){const x=NET.mem[u],a=x.tm-1;(T[a].length<4?T[a]:T[1-a]).push(u)}
   if(NET.pub)while(abs(T[0].length-T[1].length)>1)T[0].length>T[1].length?T[1].push(T[0].pop()):T[0].push(T[1].pop());
   const ro=[];for(const t of [0,1])for(let i=0;i<4;i++){const u=T[t][i],x=u&&NET.mem[u];ro.push(x?{u,n:x.n,s:x.s,w:x.w}:{u:'',n:'',s:floor(random()*4),w:packW(floor(random()*WEAPONS.length),rkit())})}
-  const t=now0();NET.b.set(NET.k+'/meta/match',{id:t,start:t+3400,riv:NET.pub?floor(random()*3):NET.meta.riv|0,ro,h});NET.b.set(NET.k+'/meta/t',t)};
-const play=q=>{NET.m={...q,riv:clamp(q.riv|0,0,2),h:q.h||[]};NET.live=true;NET.flip=q.ro.findIndex(r=>r.u===NET.uid)>3;NET.st=[];NET.ev=[];NET.q=0;NET.t0=0;NET.sentAt=0;NET.last={};tell({mid:q.id});
+  const t=now0();NET.b.set(NET.k+'/meta/match',{id:t,start:t+3400,riv:NET.pub?floor(random()*3):NET.meta.riv|0,ro,h,...(!NET.pub&&lenOf(NET.meta)!==60?{len:lenOf(NET.meta)}:{})});NET.b.set(NET.k+'/meta/t',t)};
+const play=q=>{setT(lenOf(q));NET.m={...q,riv:clamp(q.riv|0,0,2),h:q.h||[]};NET.live=true;NET.flip=q.ro.findIndex(r=>r.u===NET.uid)>3;NET.st=[];NET.ev=[];NET.q=0;NET.t0=0;NET.sentAt=0;NET.last={};tell({mid:q.id});
   G.mode='game';G.on=false;G.paused=false;release();document.activeElement?.blur?.();setup(false,NET.m);NET.by=[];for(const p of G.P)NET.by[p.id]=p;owners();comboTxt(0);$('call').textContent='';show('');if(!calm)$('wipe').className='out';G.cn=4;musicOn=true;step=0;hud()};
 const alive=u=>{if(u===NET.uid)return true;const x=NET.mem[u],t=now0()-NET.m.start;return !!x&&(x.mid===NET.m.id||t<2000)&&(t<3000||now0()-(NET.last[u]||0)<2500)};
 const gameHost=()=>NET.m.h.find(alive);
@@ -694,9 +711,9 @@ const toLobby=()=>{if(!NET.code)return;NET.live=false;NET.flip=false;G.on=false;
 const lobby=()=>{if(!NET.code||$('lobby').hidden)return;const o=order(),h=isHost(),m=NET.meta,t=now0(),riv=RIVALS[clamp(m.riv|0,0,2)];
   $('ltitle').textContent=NET.pub?'だれでも入れる部屋':'部屋の番号';$('code').textContent=NET.code;
   [1,2].forEach(k=>{const l=$('t'+k),us=o.filter(u=>NET.mem[u].tm===k).slice(0,8);l.style.background=riv.c[k-1];l.replaceChildren(...Array.from({length:max(4,us.length)},(_,i)=>{const e=document.createElement('li'),u=us[i];if(u){const c=document.createElement('canvas');c.width=c.height=108;face(c,clamp(NET.mem[u].s,0,3),riv.c[k-1],'idle');e.append(c)}e.append(u?NET.mem[u].n:'CPU');e.className=u?(u===NET.uid?'me':''):'cpu';return e}))});
-  const run=m.match&&t<m.match.start+TIME*1000+3000&&!(NET.m&&NET.m.id===m.match.id&&G.mode!=='game'&&t>m.match.start+TIME*1000+1000);
-  $('wait').textContent=run?`試合中。あと${max(0,Math.ceil((m.match.start+TIME*1000+1000-t)/1000))}秒`:NET.pub?(m.at>t?`あと${Math.ceil((m.at-t)/1000)}秒ではじまるよ`:'まもなくはじまるよ'):h?(o.length>1?`${o.length}人そろったよ`:'番号を友だちに教えてね'):'ホストがはじめるのを待っているよ';
-  $('begin').hidden=NET.pub||!h;$('begin').disabled=!!run;$('stg').textContent='ステージ '+(clamp(m.riv|0,0,2)+1);$('stg').hidden=NET.pub;$('stg').disabled=!h};
+  const run=m.match&&t<m.match.start+lenOf(m.match)*1000+3000&&!(NET.m&&NET.m.id===m.match.id&&G.mode!=='game'&&t>m.match.start+lenOf(m.match)*1000+1000);
+  $('wait').textContent=run?`試合中。あと${max(0,Math.ceil((m.match.start+lenOf(m.match)*1000+1000-t)/1000))}秒`:NET.pub?(m.at>t?`あと${Math.ceil((m.at-t)/1000)}秒ではじまるよ`:'まもなくはじまるよ'):h?(o.length>1?`${o.length}人そろったよ`:'番号を友だちに教えてね'):'ホストがはじめるのを待っているよ';
+  $('begin').hidden=NET.pub||!h;$('begin').disabled=!!run;$('stg').textContent='ステージ '+(clamp(m.riv|0,0,2)+1);$('stg').hidden=NET.pub;$('stg').disabled=!h;$('len').textContent=`時間 ${lenOf(m)}秒`;$('len').hidden=NET.pub;$('len').disabled=!h};
 $('net').onclick=()=>{audio();const f=()=>{$('nm').value=save.name;say2('');show('online')};if(!save.how){after=f;show('howto')}else f()};
 $('onBack').onclick=()=>{if(!going)show('home')};
 $('rand').onclick=()=>goNet(random1,'あいてをさがしているよ…');$('make').onclick=()=>goNet(()=>create(false),'部屋をつくっているよ…');
@@ -704,6 +721,7 @@ $('join').onclick=()=>{const c=$('cd').value.replace(/[０-９]/g,x=>String.from
 $('begin').onclick=()=>{audio();begin()};$('exit').onclick=()=>wipe(home);
 $('swap').onclick=()=>{const t=3-NET.info.tm;if(order().filter(u=>NET.mem[u].tm===t).length>=4){$('wait').textContent='そっちのチームは満員だよ';return}tell({tm:t})};
 $('stg').onclick=()=>{if(isHost())NET.b.set(NET.k+'/meta/riv',((NET.meta.riv|0)+1)%3)};
+$('len').onclick=()=>{if(isHost())NET.b.set(NET.k+'/meta/len',{30:60,60:90,90:30}[lenOf(NET.meta)])};
 $('inv').onclick=async()=>{const url=(/^http/.test(location.protocol)?location.origin+location.pathname:PAGE_URL)+'?room='+NET.code,text=`ヌリトルで対戦しよう！ 部屋の番号は ${NET.code}`;
   try{if(navigator.share){await navigator.share({title:'ヌリトル',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+url);$('inv').textContent='コピーしたよ！'}catch(e){$('inv').textContent='番号を伝えてね'}setTimeout(()=>$('inv').textContent='友だちをさそう',1800)};
@@ -971,11 +989,11 @@ const hud=()=>{const hide=G.on&&G.t<=HIDE,a=pct(1),b=pct(2),me=G.P[0];
 // ---------- 流れ ----------
 const fit=()=>{const w=$('app').clientWidth,h=$('app').clientHeight,d=min(2.5,window.devicePixelRatio||1)*Q,e=min(1.5*Q,d);if(w<20)return;PXW=w;VH=VW*h/w;CB=196*VW/w;CT=66*VW/w;
   cv.width=w*d;cv.height=h*d;glc.width=w*e;glc.height=h*e;camTo(0,true);if(G.mode==='demo')titleInk()};
-const show=n=>{for(const i of ['home','res','howto','pmenu','online','lobby','vsel'])$(i).hidden=i!==n;$('app').dataset.v=n||''};
+const show=n=>{for(const i of ['home','res','howto','pmenu','set','online','lobby','vsel'])$(i).hidden=i!==n;$('app').dataset.v=n||''};
 const home=()=>{if(NET.code)leave();NET.live=false;G.on=false;G.paused=false;G.mode='demo';musicOn=false;$('call').textContent='';comboTxt(0);setup(true);show('home');menu();titleInk()};
 const wipe=f=>{const e=$('wipe');if(calm||e.className==='in')return f();e.className='in';setTimeout(()=>{f();e.className='out'},270)};
 const start=()=>{audio();if(!save.how){show('howto');return}
-  wipe(()=>{G.mode='game';G.on=false;G.paused=false;release();setup(false);comboTxt(0);show('');G.cd=3.4;G.cn=4;musicOn=true;step=0;hud()})};
+  wipe(()=>{setT(60);G.mode='game';G.on=false;G.paused=false;release();setup(false);comboTxt(0);show('');G.cd=3.4;G.cn=4;musicOn=true;step=0;hud()})};
 const finish=()=>{if(NET.live){flush(true);const id=NET.m.id;if(gameHost()===NET.uid)setTimeout(()=>{if(NET.m&&NET.m.id===id)NET.b.set(NET.k+'/meta/res',{id,a:cnt[NET.flip?2:1],b:cnt[NET.flip?1:2]})},900)}
   G.on=false;G.mode='judge';musicOn=false;release();$('app').dataset.v='judge';comboTxt(0);call('そこまで！',1);tone(1400,.5,.2,'square',1300);{const j=NET.m&&NET.live?NET.m.id:0;setTimeout(()=>{if(!j||NET.live&&NET.m.id===j)judge()},NET.live?2000:1700)}};
 const countUp=(e,v,f,ok)=>{const t0=performance.now(),go=()=>{if(!ok())return;const q=calm?1:min(1,(performance.now()-t0)/600);e.textContent=f(v*(1-(1-q)**3));if(q<1)requestAnimationFrame(go)};go()};
@@ -1024,18 +1042,23 @@ const KEYS={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,
 const keyMove=()=>{let x=0,y=0;for(const k in inp.keys)if(inp.keys[k]&&KEYS[k]){x+=KEYS[k][0];y+=KEYS[k][1]}const d=hypot(x,y)||1;inp.x=x/d;inp.y=y/d};
 addEventListener('keydown',e=>{if(G.mode!=='game'||G.paused||e.repeat)return;if(KEYS[e.code]){inp.keys[e.code]=1;keyMove();e.preventDefault()}if(e.code==='Space'){inp.dive=true;e.preventDefault()}if(e.code==='KeyJ')act(bomb);if(e.code==='KeyK')act(special)});
 addEventListener('keyup',e=>{if(KEYS[e.code]&&inp.keys[e.code]){inp.keys[e.code]=0;keyMove()}if(e.code==='Space')inp.dive=false});
-const pause=()=>{if(G.mode!=='game')return;if(!NET.live){G.paused=true;musicOn=false}release();$('snd').textContent=save.mute?'音を出す':'音を消す';show('pmenu')};
+const pause=()=>{if(G.mode!=='game')return;if(!NET.live){G.paused=true;musicOn=false}release();show('pmenu')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){release();if(G.mode==='game'&&!G.paused&&!NET.live)pause()}});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 $('pause').onclick=pause;$('resume').onclick=()=>{audio();G.paused=false;musicOn=true;show('')};$('quit').onclick=$('toHome').onclick=()=>wipe(home);$('again').onclick=()=>NET.code?(NET.pub||!isHost()?toLobby():begin()):start();$('go').onclick=()=>{audio();rivals();show('vsel')};$('vBack').onclick=()=>show('home');
-$('snd').onclick=()=>{save.mute=!save.mute;keep();if(out)out.gain.value=save.mute?0:.5;$('snd').textContent=save.mute?'音を出す':'音を消す'};
+// 設定。[表示, 値] の順
+const SEG={lv:[['よわい',0],['ふつう',1],['つよい',2]],left:[['左',false],['右',true]],shake:[['なし',0],['弱め',1],['ふつう',2]],vib:[['なし',false],['あり',true]],mute:[['なし',true],['あり',false]]};
+const segs=()=>{$('app').toggleAttribute('data-left',!!save.left);document.querySelectorAll('.seg').forEach(d=>{const k=d.dataset.k;d.setAttribute('role','group');d.replaceChildren(...SEG[k].map(([t,v])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',save[k]===v);
+  b.onclick=()=>{save[k]=v;keep();audio();if(out)out.gain.value=save.mute?0:.5;tone(560,.06,.08);if(k==='vib'&&v)try{navigator.vibrate?.(60)}catch(_){}segs();[...d.children].find(x=>x.textContent===t).focus({preventScroll:true})};return b}))})};
+if(!(save.lv>=0&&save.lv<3)||save.lv===null)save.lv=save.wins>7?2:save.wins>2?1:0;$('vibR').hidden=!navigator.vibrate;segs();
+let setBack='home';$('gear').onclick=()=>{setBack='home';show('set')};$('pset').onclick=()=>{setBack='pmenu';show('set')};$('setOk').onclick=()=>show(setBack);
 let onlyRead=false,after=null;$('help').onclick=()=>{onlyRead=true;show('howto')};$('okHow').onclick=()=>{save.how=true;keep();if(onlyRead){onlyRead=false;show('home')}else if(after){const f=after;after=null;f()}else start()};
 
 // 役割の札の色。サブと必殺はこの順にならぶ
 const KIND={'きほん':'#5b4a6b','塗り':'#00766c','攻撃':'#c81e4a','守り':'#2456c9','味方':'#a24a00','さがす':'#7b3fc4','じゃま':'#46505c'},byKind=L=>L.map((_,i)=>i).sort((a,b)=>{const k=Object.keys(KIND);return k.indexOf(L[a].y)-k.indexOf(L[b].y)||a-b}),KO=[0,byKind(SUBS),byKind(SPECIALS)];
 let tab=0;const ORDER=WEAPONS.map((_,i)=>i).sort((a,b)=>WEAPONS[a].win-WEAPONS[b].win);
 const menu=()=>{const w=save.wins,i=RANKS.findIndex(r=>r[0]>save.pts),nx=RANKS[i],lo=nx?RANKS[i-1][0]:0;
-  $('rank').innerHTML=`<b>${rankOf(save.pts)}</b>${nx?`あと${nx[0]-save.pts}点で${nx[1]}`:'最高ランク！'}<span><i style="width:${nx?(save.pts-lo)/(nx[0]-lo)*100:100}%"></i></span>`;
+  $('rank').innerHTML=`<b>${rankOf(save.pts)}</b><span><i style="width:${nx?(save.pts-lo)/(nx[0]-lo)*100:100}%"></i></span><small>${nx?`あと${nx[0]-save.pts}点で${nx[1]}`:'最高ランク！'}</small>`;
   const k=SKINS[look][1]-w;$('sname').textContent=k>0?`あと${k}勝で仲間入り`:SKINS[look][0];
   const kit=kitOf(save.wep),col=G.st.c[0],now=[save.wep,...kit],tabs=[['ブキ',WEAPONS[save.wep].s],['サブ',SUBS[kit[0]].s],['必殺',SPECIALS[kit[1]].s]];
   $('kit').innerHTML=tabs.map((x,i)=>`<button id="tab${i}" aria-pressed="${tab===i}"><canvas width="114" height="114"></canvas><span>${x[0]}<b>${x[1]}</b></span></button>`).join('');
@@ -1066,7 +1089,7 @@ const frame=now=>{requestAnimationFrame(frame);const dt=min(.1,(now-last)/1000||
   {const h=G.mode==='game'&&!G.on&&G.cd>1.45?'hidden':'';if($('play').style.visibility!==h)$('play').style.visibility=h}
   slow=slow*.97+(dt>.024?.03:0);if(slow>.8&&Q>.5&&G.on){Q-=.25;slow=0;fit()}
   draw()};
-new ResizeObserver(()=>{if(IM.h)fit()}).observe($('app'));self.nuri={NET,own,G,save,tick,cam,cnt,setup,pct,solid,GIMS,special,bomb,putSub,SUBS,SPECIALS,SPK,WEAPONS,SP_NEED,TIME};$('lr').onclick=()=>location.reload();let ln=0;Promise.all(LOADS.map(n=>load(n).then(()=>$('lb').style.transform=`scaleX(${++ln/LOADS.length})`))).then(()=>{$('ld').hidden=true;home();fit();requestAnimationFrame(frame);
+new ResizeObserver(()=>{if(IM.h)fit()}).observe($('app'));self.nuri={NET,own,G,save,tick,cam,cnt,setup,pct,solid,GIMS,special,bomb,putSub,SUBS,SPECIALS,SPK,WEAPONS,SP_NEED,get TIME(){return TIME}};$('lr').onclick=()=>location.reload();let ln=0;Promise.all(LOADS.map(n=>load(n).then(()=>$('lb').style.transform=`scaleX(${++ln/LOADS.length})`))).then(()=>{$('ld').hidden=true;home();fit();requestAnimationFrame(frame);
 const rm=(location.search.match(/[?&]room=(\d{4})\b/)||[])[1];if(rm){$('cd').value=rm;$('nm').value=save.name;show('online');say2('なまえを入れて「はいる」を押してね')}}).catch(e=>{console.warn(e);$('lt').textContent='絵を読みこめなかったよ';$('lr').hidden=false});
 document.fonts?.load('400 52px "Dela Gothic One"','ヌリトル').then(()=>{if(G.mode==='demo'&&IM.h)titleInk()}).catch(()=>{});
 }
