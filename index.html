@@ -27,7 +27,7 @@ button:disabled{opacity:.45;box-shadow:none}
 #stage{touch-action:none}#stage canvas{display:block}
 .big{font:400 23px/1.1 var(--disp);min-height:62px;border-radius:18px;background:var(--go);color:#fff;box-shadow:0 6px 0 var(--god)}
 #dive{background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--a),#fff 45%),var(--a) 55%,color-mix(in srgb,var(--a),#000 22%))!important}#bomb,#sp{background:radial-gradient(circle at 35% 25%,#fff,#f3ead6 70%,#ddcfb2)!important}#sp.full{background:radial-gradient(circle at 35% 25%,#ff8a6b,var(--go) 60%,var(--god))!important}
-#net,#again,#begin,#rand,#okHow,#resume{background:linear-gradient(#ff4a5e,var(--go) 55%,#c00a30);box-shadow:0 6px 0 var(--god),inset 0 3px 0 rgb(255 255 255/.4);text-shadow:0 2px 0 var(--god)}
+#net,#again,#begin,#ready,#toRoom,#rand,#okHow,#resume{background:linear-gradient(#ff4a5e,var(--go) 55%,#c00a30);box-shadow:0 6px 0 var(--god),inset 0 3px 0 rgb(255 255 255/.4);text-shadow:0 2px 0 var(--god)}
 .big:active{transform:translateY(6px)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -136,7 +136,7 @@ button:disabled{opacity:.45;box-shadow:none}
   <div id="kit"></div>
   <div id="weps" role="group"></div>
   <div id="info" aria-live="polite"><p id="desc"></p><p id="what"></p><div id="bars"></div><p id="tip"></p></div>
-  <div class="two"><button class="big" id="net">みんなで対戦</button><button id="go">CPUと<br>練習</button></div>
+  <div class="two"><button class="big" id="net">みんなで対戦</button><button id="go">CPUと<br>練習</button></div><button class="big" id="toRoom">これでOK！</button>
 </div>
 
 <style>
@@ -190,7 +190,11 @@ button:disabled{opacity:.45;box-shadow:none}
 .teams li{background:#fff;border-radius:9px;padding-right:8px;height:36px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:4px}
 .teams li canvas{width:36px;height:36px;flex:none}
 .teams li.cpu{background:rgb(255 255 255/.35);padding-left:12px}.teams li.me{box-shadow:0 0 0 3px var(--ink)}
-#exit{grid-column:1/-1}#lobby .half button{padding:6px 2px;white-space:nowrap}
+.teams li span{min-width:0;overflow:hidden;text-overflow:ellipsis}.teams li i{flex:none;align-self:center;margin:0 -3px 0 auto;width:22px;height:22px;border-radius:50%;background:#0c7d43;color:#fff;font:900 14px/22px sans-serif;text-align:center}.teams li i.host{background:var(--ink)}
+#lobby #ready[aria-pressed=true]{background:#ece5d6;color:var(--ink);text-shadow:none;box-shadow:0 4px 0 #bdb6a8}
+#lobby .half{grid-template-columns:repeat(6,minmax(0,1fr))}#lobby .half button{grid-column:span 2;padding:6px 0;white-space:nowrap;font-size:15px}#lobby .half :is(#inv,#exit){grid-column:span 3}
+#lobby #dress{display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 8px;min-height:52px;white-space:nowrap}#dress canvas{width:42px;height:42px;flex:none}#dress span{margin-left:6px}@media(max-width:359px){#lobby #dress{gap:2px;padding:3px 6px;font-size:15px}#dress canvas{width:34px;height:34px}#dress span{margin-left:4px}}
+#toRoom,#home.room :is(.two,#gear,#help){display:none}#home.room #toRoom{display:block;flex:none;width:100%}#home.room #rank{display:block;font-size:18px;line-height:52px}
 @media(max-height:640px){#lobby .card{padding:12px 16px;gap:8px}#lobby .half{gap:7px}#lobby #code{font-size:38px}#lobby .teams li{height:32px;line-height:32px}#lobby .teams li canvas{width:32px;height:32px}#lobby .big{min-height:52px}}
 #wait{font:400 18px/1.3 var(--disp);min-height:24px}
 #wipe{pointer-events:none;top:-17%;height:140%;color:var(--a);transform:translateY(-101%);z-index:20}
@@ -220,7 +224,8 @@ button:disabled{opacity:.45;box-shadow:none}
   <p id="ltitle">部屋の番号</p><div id="code"></div>
   <div class="teams"><ul id="t1"></ul><ul id="t2"></ul></div>
   <p id="wait" role="status"></p>
-  <button class="big" id="begin">はじめる！</button>
+  <button id="dress" aria-label="キャラとブキを変える"><canvas width="126" height="126"></canvas><canvas width="126" height="126"></canvas><canvas width="126" height="126"></canvas><canvas width="126" height="126"></canvas><span>ブキを変える</span></button>
+  <button class="big" id="begin">はじめる！</button><button class="big" id="ready" aria-pressed="false">準備完了！</button>
   <div class="half"><button id="swap">チーム変更</button><button id="stg"></button><button id="len"></button><button id="inv">友だちをさそう</button><button id="exit">部屋を出る</button></div>
 </div></div>
 
@@ -655,6 +660,8 @@ const online=async()=>{if(NET.b)return;const b=await wait(connect(),15000);NET.b
   let was=null;b.on('.info/connected',c=>{c=!!c;if(c&&was===false&&NET.code)hello();was=c})};
 const order=()=>Object.keys(NET.mem).sort((a,b)=>NET.mem[a].j-NET.mem[b].j||(a<b?-1:1));
 const isHost=()=>order()[0]===NET.uid;
+// 友だちの部屋は、ホスト以外の全員が「準備完了」を押してからはじまる（mid: 0=まだ、1=準備完了、それ以外=出ている試合の番号）
+const unready=()=>order().slice(1).filter(u=>NET.mem[u].mid!==1);
 const hello=()=>{const b=NET.b,p=NET.k+'/members/'+NET.uid,i=NET.info;for(const k in i)b.set(p+'/'+k,i[k]);b.drop(p)};
 const tell=o=>{Object.assign(NET.info,o);for(const k in o)NET.b.set(NET.k+'/members/'+NET.uid+'/'+k,o[k])};
 const enter=async(code,pub)=>{const b=NET.b,k=NET.k='rooms/N'+code,p=k+'/members/'+NET.uid,old=await wait(b.get(k+'/members'),9000)||{};
@@ -685,7 +692,7 @@ const watch=async()=>{if(!NET.code)return;lobby();if(!isHost())return;const m=NE
   if(n===1&&t-NET.seen<8000&&!m.match){const o=(await openRooms().catch(()=>[])).find(r=>r.c<NET.code);if(o&&NET.code){leave();try{await joinRoom(o.c)}catch(e){try{await create(true)}catch(_){home()}}return}}
   if(!m.at||m.match&&m.at<m.match.start){NET.b.set(NET.k+'/meta/at',t+9000);return}
   if(t>=m.at)begin()};
-const begin=()=>{if(!NET.code||!isHost()||NET.sent&&Date.now()-NET.sent<3000)return;NET.sent=Date.now();
+const begin=()=>{if(!NET.code||!isHost()||NET.sent&&Date.now()-NET.sent<3000||!NET.pub&&unready().length)return;NET.sent=Date.now();
   const T=[[],[]],h=order().slice(0,8);for(const u of h){const x=NET.mem[u],a=x.tm-1;(T[a].length<4?T[a]:T[1-a]).push(u)}
   if(NET.pub)while(abs(T[0].length-T[1].length)>1)T[0].length>T[1].length?T[1].push(T[0].pop()):T[0].push(T[1].pop());
   const ro=[];for(const t of [0,1])for(let i=0;i<4;i++){const u=T[t][i],x=u&&NET.mem[u];ro.push(x?{u,n:x.n,s:x.s,w:x.w}:{u:'',n:'',s:floor(random()*4),w:packW(floor(random()*WEAPONS.length),rkit())})}
@@ -730,15 +737,16 @@ let going=false;const goNet=async(f,t)=>{if(going)return;const n=$('nm').value.t
 const toLobby=()=>{if(!NET.code)return;NET.live=false;NET.flip=false;G.on=false;musicOn=false;G.mode='demo';$('call').textContent='';setup(true);show('lobby');titleInk();lobby()};
 const lobby=()=>{if(!NET.code||$('lobby').hidden)return;const o=order(),h=isHost(),m=NET.meta,t=now0(),riv=RIVALS[clamp(m.riv|0,0,2)];
   $('ltitle').textContent=NET.pub?'だれでも入れる部屋':'部屋の番号';$('code').textContent=NET.code;
-  [1,2].forEach(k=>{const l=$('t'+k),us=o.filter(u=>NET.mem[u].tm===k).slice(0,8);l.style.background=riv.c[k-1];l.replaceChildren(...Array.from({length:max(4,us.length)},(_,i)=>{const e=document.createElement('li'),u=us[i];if(u){const c=document.createElement('canvas');c.width=c.height=108;face(c,clamp(NET.mem[u].s,0,3),riv.c[k-1],'idle');e.append(c)}e.append(u?NET.mem[u].n:'CPU');e.className=u?(u===NET.uid?'me':''):'cpu';return e}))});
-  const run=m.match&&t<m.match.start+lenOf(m.match)*1000+3000&&!(NET.m&&NET.m.id===m.match.id&&G.mode!=='game'&&t>m.match.start+lenOf(m.match)*1000+1000);
-  $('wait').textContent=run?`試合中。あと${max(0,Math.ceil((m.match.start+lenOf(m.match)*1000+1000-t)/1000))}秒`:NET.pub?(m.at>t?`あと${Math.ceil((m.at-t)/1000)}秒ではじまるよ`:'まもなくはじまるよ'):h?(o.length>1?`${o.length}人そろったよ`:'番号を友だちに教えてね'):'ホストがはじめるのを待っているよ';
-  $('begin').hidden=NET.pub||!h;$('begin').disabled=!!run;$('stg').textContent='ステージ '+(clamp(m.riv|0,0,2)+1);$('stg').hidden=NET.pub;$('stg').disabled=!h;$('len').textContent=`時間 ${lenOf(m)}秒`;$('len').hidden=NET.pub;$('len').disabled=!h};
+  [1,2].forEach(k=>{const l=$('t'+k),us=o.filter(u=>NET.mem[u].tm===k).slice(0,8);l.style.background=riv.c[k-1];l.replaceChildren(...Array.from({length:max(4,us.length)},(_,i)=>{const e=document.createElement('li'),u=us[i];if(u){const c=document.createElement('canvas');c.width=c.height=108;face(c,clamp(NET.mem[u].s,0,3),riv.c[k-1],'idle');e.append(c)}const nm=document.createElement('span');nm.textContent=u?NET.mem[u].n:'CPU';e.append(nm);if(u&&!NET.pub&&(u===o[0]||NET.mem[u].mid===1)){const b=document.createElement('i');b.textContent=u===o[0]?'★':'✓';b.className=u===o[0]?'host':'';b.setAttribute('role','img');b.setAttribute('aria-label',u===o[0]?'ホスト':'準備完了');e.append(b)}e.className=u?(u===NET.uid?'me':''):'cpu';return e}))});
+  {const c=riv.c[NET.info.tm-1],k=kitOf(save.wep);[...$('dress').querySelectorAll('canvas')].forEach((e,i)=>{const x=e.getContext('2d');x.clearRect(0,0,126,126);i?i===1?x.drawImage(wepImg(save.wep,c),0,21,126,84):x.drawImage(kitImg(i===2?icS(k[0]):icX(k[1]),c),0,0,126,126):face(e,save.skin,c,'idle')})}
+  const ur=unready(),rd=NET.info.mid===1,run=m.match&&t<m.match.start+lenOf(m.match)*1000+3000&&!(NET.m&&NET.m.id===m.match.id&&G.mode!=='game'&&t>m.match.start+lenOf(m.match)*1000+1000);
+  $('wait').textContent=run?`試合中。あと${max(0,Math.ceil((m.match.start+lenOf(m.match)*1000+1000-t)/1000))}秒`:NET.pub?(m.at>t?`あと${Math.ceil((m.at-t)/1000)}秒ではじまるよ`:'まもなくはじまるよ'):o.length<2?'番号を友だちに教えてね':h?(ur.length?`あと${ur.length}人の準備待ち`:'みんな準備完了！'):!rd?'準備ができたら押してね':ur.length?`あと${ur.length}人の準備待ち`:'ホストの開始待ち';
+  $('begin').hidden=NET.pub||!h;$('begin').disabled=!!run||ur.length>0;$('ready').hidden=NET.pub||h;$('ready').setAttribute('aria-pressed',rd);$('ready').textContent=rd?'準備をやめる':'準備完了！';$('stg').textContent='ステージ '+(clamp(m.riv|0,0,2)+1);$('stg').hidden=NET.pub;$('stg').disabled=!h;$('len').textContent=`時間 ${lenOf(m)}秒`;$('len').hidden=NET.pub;$('len').disabled=!h};
 $('net').onclick=()=>{audio();const f=()=>{$('nm').value=save.name;say2('');show('online')};if(!save.how){after=f;show('howto')}else f()};
 $('onBack').onclick=()=>{if(!going)show('home')};
 $('rand').onclick=()=>goNet(random1,'あいてをさがしているよ…');$('make').onclick=()=>goNet(()=>create(false),'部屋をつくっているよ…');
 $('join').onclick=()=>{const c=$('cd').value.replace(/[０-９]/g,x=>String.fromCharCode(x.charCodeAt(0)-65248)).replace(/\D/g,'');if(c.length!==4){say2('4けたの番号を入れてね');return}goNet(()=>joinRoom(c),'部屋に入っているよ…')};
-$('begin').onclick=()=>{audio();begin()};$('exit').onclick=()=>wipe(home);
+$('dress').onclick=()=>{audio();if(NET.info.mid===1)tell({mid:0});look=save.skin;show('home');menu();titleInk()};$('toRoom').onclick=()=>{audio();look=save.skin;show('lobby');lobby()};$('begin').onclick=()=>{audio();begin()};$('ready').onclick=()=>{audio();const on=NET.info.mid!==1;tell({mid:on?1:0});tone(on?700:400,.12,.1,'sine',on?1100:300);lobby()};$('exit').onclick=()=>wipe(home);
 $('swap').onclick=()=>{const t=3-NET.info.tm;if(order().filter(u=>NET.mem[u].tm===t).length>=4){$('wait').textContent='そっちのチームは満員だよ';return}tell({tm:t})};
 $('stg').onclick=()=>{if(isHost())NET.b.set(NET.k+'/meta/riv',((NET.meta.riv|0)+1)%3)};
 $('len').onclick=()=>{if(isHost())NET.b.set(NET.k+'/meta/len',{30:60,60:90,90:30}[lenOf(NET.meta)])};
@@ -1039,7 +1047,7 @@ const judge=()=>{if(G.mode!=='judge')return;
     if(rankOf(save.pts)!==old&&won)nw.push('ランクアップ「'+rankOf(save.pts)+'」！');
     if(!won&&prev>1)nw.push(prev+'連勝でストップ。最高は'+save.best+'連勝');
     nw.push(`${rankOf(save.pts)} ${save.pts}点（${gain>=0?'+':'−'}${abs(gain)}）`,`${net?'オンライン':RIVALS[save.riv].n+'に'} ${rec[0]}勝${rec[1]}敗`);
-    $('news').innerHTML=nw.join('<br>');$('again').textContent=net&&(NET.pub||!isHost())?'つぎの試合へ':won?'もう1回！':'リベンジ！';$('more').hidden=false;
+    $('news').innerHTML=nw.join('<br>');$('again').textContent=net&&(NET.pub||order().length>1)?'つぎの試合へ':won?'もう1回！':'リベンジ！';$('more').hidden=false;
     if(won){[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,.22,.16),i*90));for(let i=0;i<(calm?0:7);i++)setTimeout(()=>splat(rnd(60,W-60),rnd(60,H*.4),1,26,300),i*150)}
     else [392,349,311,262].forEach((f,i)=>setTimeout(()=>tone(f,.25,.12,'triangle'),i*150));
   },1250)};
@@ -1069,7 +1077,7 @@ addEventListener('keyup',e=>{if(KEYS[e.code]&&inp.keys[e.code]){inp.keys[e.code]
 const pause=()=>{if(G.mode!=='game')return;if(!NET.live){G.paused=true;musicOn=false}release();show('pmenu')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){release();if(G.mode==='game'&&!G.paused&&!NET.live)pause()}});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-$('pause').onclick=pause;$('resume').onclick=()=>{audio();G.paused=false;musicOn=true;show('')};$('quit').onclick=$('toHome').onclick=()=>wipe(home);$('again').onclick=()=>NET.code?(NET.pub||!isHost()?toLobby():begin()):start();$('go').onclick=()=>{audio();rivals();show('vsel')};$('vBack').onclick=()=>show('home');
+$('pause').onclick=pause;$('resume').onclick=()=>{audio();G.paused=false;musicOn=true;show('')};$('quit').onclick=$('toHome').onclick=()=>wipe(home);$('again').onclick=()=>NET.code?(NET.pub||!isHost()||unready().length?toLobby():begin()):start();$('go').onclick=()=>{audio();rivals();show('vsel')};$('vBack').onclick=()=>show('home');
 // 設定。[表示, 値] の順
 const SEG={lv:[['よわい',0],['ふつう',1],['つよい',2]],left:[['左',false],['右',true]],shake:[['なし',0],['弱め',1],['ふつう',2]],vib:[['なし',false],['あり',true]],mute:[['なし',true],['あり',false]]};
 const segs=()=>{$('app').toggleAttribute('data-left',!!save.left);layout();document.querySelectorAll('.seg[data-k]').forEach(d=>{const k=d.dataset.k;d.setAttribute('role','group');d.replaceChildren(...SEG[k].map(([t,v])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',save[k]===v);
@@ -1094,8 +1102,11 @@ let onlyRead=false,after=null;$('help').onclick=()=>{onlyRead=true;show('howto')
 // 役割の札の色。サブと必殺はこの順にならぶ
 const KIND={'きほん':'#5b4a6b','塗り':'#00766c','攻撃':'#c81e4a','守り':'#2456c9','味方':'#a24a00','さがす':'#7b3fc4','じゃま':'#46505c'},byKind=L=>L.map((_,i)=>i).sort((a,b)=>{const k=Object.keys(KIND);return k.indexOf(L[a].y)-k.indexOf(L[b].y)||a-b}),KO=[0,byKind(SUBS),byKind(SPECIALS)];
 let tab=0;const ORDER=WEAPONS.map((_,i)=>i).sort((a,b)=>WEAPONS[a].win-WEAPONS[b].win);
-const menu=()=>{const w=save.wins,i=RANKS.findIndex(r=>r[0]>save.pts),nx=RANKS[i],lo=nx?RANKS[i-1][0]:0;
+// 部屋の中でキャラやブキを変えたら、すぐ伝える
+const myKit=()=>({s:save.skin,w:packW(save.wep,kitOf(save.wep))});
+const menu=()=>{$('home').className=NET.code?'over room':'over';if(NET.code){const k=myKit();if(k.s!==NET.info.s||k.w!==NET.info.w)tell(k)}const w=save.wins,i=RANKS.findIndex(r=>r[0]>save.pts),nx=RANKS[i],lo=nx?RANKS[i-1][0]:0;
   $('rank').innerHTML=`<b>${rankOf(save.pts)}</b><span><i style="width:${nx?(save.pts-lo)/(nx[0]-lo)*100:100}%"></i></span><small>${nx?`あと${nx[0]-save.pts}点で${nx[1]}`:'最高ランク！'}</small>`;
+  if(NET.code)$('rank').textContent=NET.pub?'選んだらすぐ決まるよ':`部屋 ${NET.code}`;
   const k=SKINS[look][1]-w;$('sname').textContent=k>0?`あと${k}勝で仲間入り`:SKINS[look][0];
   const kit=kitOf(save.wep),col=G.st.c[0],now=[save.wep,...kit],tabs=[['ブキ',WEAPONS[save.wep].s],['サブ',SUBS[kit[0]].s],['必殺',SPECIALS[kit[1]].s]];
   $('kit').innerHTML=tabs.map((x,i)=>`<button id="tab${i}" aria-pressed="${tab===i}"><canvas width="114" height="114"></canvas><span>${x[0]}<b>${x[1]}</b></span></button>`).join('');
