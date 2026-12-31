@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>ヌリトル</title>
-<meta name="claude:search" content="ヌリトルは、4対4で広いステージの床をインクで塗り合う30秒の陣取りアクションゲーム。スティックで動き、インクにもぐり、ばくだんと必殺技で相手の色を塗り返す。黄色い画面に、しろい動物キャラとつやつやのインクが広がる。カメラがキャラを追い、ミニマップで全体が見える。オンライン対戦とCPU練習があるペイントシューター、ナワバリ系ゲーム。">
+<meta name="claude:search" content="ヌリトルは、4対4で広いステージの床をインクで塗り合う60秒の陣取りアクションゲーム。スティックで動き、インクにもぐり、ばくだんと必殺技で相手の色を塗り返す。黄色い画面に、しろい動物キャラとつやつやのインクが広がる。カメラがキャラを追い、ミニマップで全体が見える。オンライン対戦とCPU練習があるペイントシューター、ナワバリ系ゲーム。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#ffd21f">
-<meta name="description" content="床をインクで塗り合う、1回30秒の4対4バトル。友だちともCPUとも遊べる。">
-<meta property="og:title" content="ヌリトル"><meta property="og:description" content="30秒で決着！床をインクで塗り合う4対4バトル">
+<meta name="description" content="床をインクで塗り合う、1回60秒の4対4バトル。友だちともCPUとも遊べる。">
+<meta property="og:title" content="ヌリトル"><meta property="og:description" content="60秒で決着！床をインクで塗り合う4対4バトル">
 <meta property="og:image" content="https://marumaru25.github.io/nuritoru/og.png?v=4"><meta property="og:url" content="https://marumaru25.github.io/nuritoru/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png?v=4"><link rel="apple-touch-icon" href="icon.png?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;900&display=swap">
@@ -77,7 +77,7 @@ button:disabled{opacity:.45;box-shadow:none}
 <section id="play" class="over">
   <div id="hurt"></div>
   <div id="hud"><div><i id="barA"></i><b id="pcA">0%</b></div><div class="r"><i id="barB"></i><b id="pcB">0%</b></div></div>
-  <div id="time" aria-label="のこり時間">30</div>
+  <div id="time" aria-label="のこり時間">60</div>
   <button id="pause" aria-label="一時停止"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 1h4v16H3zM11 1h4v16h-4z" fill="currentColor"/></svg></button>
   <div id="feed"></div><div id="call" aria-live="polite"></div><div id="combo"></div>
   <div id="ctl">
@@ -209,13 +209,13 @@ button:disabled{opacity:.45;box-shadow:none}
 
 <div id="howto" class="over modal" hidden><div class="card">
   <h2>あそびかた</h2>
-  <dl><dt>勝ち方</dt><dd>30秒で、床を多く塗ったチームの勝ち</dd>
+  <dl><dt>勝ち方</dt><dd>60秒で、床を多く塗ったチームの勝ち</dd>
   <dt>うごく</dt><dd>画面をなぞる。インクは自動で出て、近くの敵も自動でねらう</dd>
   <dt>もぐる</dt><dd>自分の色の上で押し続ける。速く動けて、インクと体力がもどる</dd>
   <dt>サブ</dt><dd>インクを使って、ばくだんなどの道具を出す</dd>
   <dt>必殺</dt><dd>床を塗るとたまる。ボタンが赤く光ったら使える</dd>
   <dt>しかけ</dt><dd>ジャンプ台などは、のるだけ。風船は、割ると自分の色が広がる</dd>
-  <dt>ラスト</dt><dd>残り10秒は、塗りが1.5倍。最後まであきらめない！</dd></dl>
+  <dt>ラスト</dt><dd>残り15秒は、塗りが1.5倍。最後まであきらめない！</dd></dl>
   <button class="big" id="okHow">わかった！</button>
 </div></div>
 
@@ -235,7 +235,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let Q=1,VH=640,PXW=390,CB=170,CT=66; // 見える高さ、画面の幅(px)、操作ボタンと上の表示でかくれる高さ
 // ---------- ゲームの数字（ここを変えると手ざわりが変わる） ----------
-const TIME=30,RUSH=10,HIDE=5,SPEED=120,RESPAWN=2.2,SP_NEED=6500;
+const TIME=60,RUSH=15,HIDE=5,SPEED=120,RESPAWN=2.2,SP_NEED=6500;
 // y=役割の札、d=説明、p=コツ
 // sb=おすすめのサブ、sp=おすすめの必殺（どちらも番号。ホームで変えられる）
 const WEAPONS=[
@@ -641,7 +641,7 @@ const joinRoom=async code=>{const m=await wait(NET.b.get('rooms/N'+code+'/meta')
 const openRooms=async()=>Object.entries(await wait(NET.b.get('rooms/NLIST/members'),9000)||{}).filter(([u,x])=>u!==NET.uid&&x&&/^\d{4}$/.test(x.c)&&x.n<8&&now0()-x.t<12000).map(e=>e[1]).sort((a,b)=>b.n-a.n);
 const random1=async()=>{for(const r of await openRooms())try{await joinRoom(r.c);return}catch(e){}await create(true)};
 // 1秒ごとの見張り（だれでも部屋の自動スタートと一覧）
-const watch=async()=>{if(!NET.code)return;lobby();if(!isHost())return;const m=NET.meta,n=order().length,t=now0(),busy=m.match&&t<m.match.start+36000;
+const watch=async()=>{if(!NET.code)return;lobby();if(!isHost())return;const m=NET.meta,n=order().length,t=now0(),busy=m.match&&t<m.match.start+TIME*1000+6000;
   if(!NET.pub)return;
   NET.b.set('rooms/NLIST/members/'+NET.uid,{c:NET.code,n,t});if(!NET.listed){NET.listed=true;NET.b.drop('rooms/NLIST/members/'+NET.uid)}
   if(busy)return;
@@ -694,8 +694,8 @@ const toLobby=()=>{if(!NET.code)return;NET.live=false;NET.flip=false;G.on=false;
 const lobby=()=>{if(!NET.code||$('lobby').hidden)return;const o=order(),h=isHost(),m=NET.meta,t=now0(),riv=RIVALS[clamp(m.riv|0,0,2)];
   $('ltitle').textContent=NET.pub?'だれでも入れる部屋':'部屋の番号';$('code').textContent=NET.code;
   [1,2].forEach(k=>{const l=$('t'+k),us=o.filter(u=>NET.mem[u].tm===k).slice(0,8);l.style.background=riv.c[k-1];l.replaceChildren(...Array.from({length:max(4,us.length)},(_,i)=>{const e=document.createElement('li'),u=us[i];if(u){const c=document.createElement('canvas');c.width=c.height=108;face(c,clamp(NET.mem[u].s,0,3),riv.c[k-1],'idle');e.append(c)}e.append(u?NET.mem[u].n:'CPU');e.className=u?(u===NET.uid?'me':''):'cpu';return e}))});
-  const run=m.match&&t<m.match.start+33000&&!(NET.m&&NET.m.id===m.match.id&&G.mode!=='game'&&t>m.match.start+31000);
-  $('wait').textContent=run?`試合中。あと${max(0,Math.ceil((m.match.start+31000-t)/1000))}秒`:NET.pub?(m.at>t?`あと${Math.ceil((m.at-t)/1000)}秒ではじまるよ`:'まもなくはじまるよ'):h?(o.length>1?`${o.length}人そろったよ`:'番号を友だちに教えてね'):'ホストがはじめるのを待っているよ';
+  const run=m.match&&t<m.match.start+TIME*1000+3000&&!(NET.m&&NET.m.id===m.match.id&&G.mode!=='game'&&t>m.match.start+TIME*1000+1000);
+  $('wait').textContent=run?`試合中。あと${max(0,Math.ceil((m.match.start+TIME*1000+1000-t)/1000))}秒`:NET.pub?(m.at>t?`あと${Math.ceil((m.at-t)/1000)}秒ではじまるよ`:'まもなくはじまるよ'):h?(o.length>1?`${o.length}人そろったよ`:'番号を友だちに教えてね'):'ホストがはじめるのを待っているよ';
   $('begin').hidden=NET.pub||!h;$('begin').disabled=!!run;$('stg').textContent='ステージ '+(clamp(m.riv|0,0,2)+1);$('stg').hidden=NET.pub;$('stg').disabled=!h};
 $('net').onclick=()=>{audio();const f=()=>{$('nm').value=save.name;say2('');show('online')};if(!save.how){after=f;show('howto')}else f()};
 $('onBack').onclick=()=>{if(!going)show('home')};
@@ -1059,14 +1059,14 @@ const frame=now=>{requestAnimationFrame(frame);const dt=min(.1,(now-last)/1000||
     if(G.mode==='demo')G.clock+=dt;
     else if(G.mode==='game'&&!G.on){G.cd=NET.live?(NET.m.start-now0())/1000:G.cd-dt;const n=Math.ceil(G.cd/.5);G.clock+=dt;if(n<G.cn){G.cn=n;if(n>0&&n<4){call(n,.45);tone(440,.12,.15)}else if(n<=0){G.on=true;acc=0;call('ぬりまくれ！',.8);tone(880,.35,.2)}}}
     else if(G.on){acc+=dt;while(acc>=DT&&G.on){acc-=DT;const o=G.t;tick(DT);G.t=NET.live?TIME-playMs()/1000:G.t-DT;
-        if(!G.rush&&G.t<=RUSH){G.rush=true;call('ラスト10秒！\n塗り1.5倍'.replace('\n',' '),1.2);tone(700,.3,.2,'square',1400)}
+        if(!G.rush&&G.t<=RUSH){G.rush=true;call(`ラスト${RUSH}秒！ 塗り1.5倍`,1.2);tone(700,.3,.2,'square',1400)}
         if(G.t<HIDE&&Math.ceil(o)!==Math.ceil(G.t)&&G.t>0)tone(990,.08,.16);
         if(G.t<=0){G.t=0;finish()}}if(NET.live&&G.on)flush();hud()}
     fxTick(dt);camTo(dt)}
   {const h=G.mode==='game'&&!G.on&&G.cd>1.45?'hidden':'';if($('play').style.visibility!==h)$('play').style.visibility=h}
   slow=slow*.97+(dt>.024?.03:0);if(slow>.8&&Q>.5&&G.on){Q-=.25;slow=0;fit()}
   draw()};
-new ResizeObserver(()=>{if(IM.h)fit()}).observe($('app'));self.nuri={NET,own,G,save,tick,cam,cnt,setup,pct,solid,GIMS,special,bomb,putSub,SUBS,SPECIALS,SPK,WEAPONS,SP_NEED};$('lr').onclick=()=>location.reload();let ln=0;Promise.all(LOADS.map(n=>load(n).then(()=>$('lb').style.transform=`scaleX(${++ln/LOADS.length})`))).then(()=>{$('ld').hidden=true;home();fit();requestAnimationFrame(frame);
+new ResizeObserver(()=>{if(IM.h)fit()}).observe($('app'));self.nuri={NET,own,G,save,tick,cam,cnt,setup,pct,solid,GIMS,special,bomb,putSub,SUBS,SPECIALS,SPK,WEAPONS,SP_NEED,TIME};$('lr').onclick=()=>location.reload();let ln=0;Promise.all(LOADS.map(n=>load(n).then(()=>$('lb').style.transform=`scaleX(${++ln/LOADS.length})`))).then(()=>{$('ld').hidden=true;home();fit();requestAnimationFrame(frame);
 const rm=(location.search.match(/[?&]room=(\d{4})\b/)||[])[1];if(rm){$('cd').value=rm;$('nm').value=save.name;show('online');say2('なまえを入れて「はいる」を押してね')}}).catch(e=>{console.warn(e);$('lt').textContent='絵を読みこめなかったよ';$('lr').hidden=false});
 document.fonts?.load('400 52px "Dela Gothic One"','ヌリトル').then(()=>{if(G.mode==='demo'&&IM.h)titleInk()}).catch(()=>{});
 }
