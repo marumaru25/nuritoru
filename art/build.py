@@ -12,7 +12,7 @@ meta={}
 WHAT=sys.argv[1:] or ['c0','c1','c2','c3','t','h','w','g','k']
 with Rr() as r:
     r.g.evaluate('three.line(false)')
-    P=144;SZ=5.28;NT=13
+    P=144;SZ=5.28;NT=15
     for k in range(4):
         if f'c{k}' not in WHAT: continue
         b=r('sheet','char',k,16,7,P*2,SZ,False);m=mask(r('sheet','char',k,16,7,P*2,SZ,True))
@@ -38,9 +38,9 @@ with Rr() as r:
         r.g.evaluate('three.line(true)');A=Image.new('RGBA',(1024,256));B=A.copy()
         for x,n in enumerate(['tramp','warp','ball','yoyo']): A.paste(down(r('icon',n,768,False),3),(x*256,0));B.paste(down(mask(r('icon',n,768,True)),3),(x*256,0))
         sv(A,'g',90);sv(B,'gm',80)
-    if 'k' in WHAT: # サブ14種と必殺25種のアイコン（13列×3段）
-        r.g.evaluate('three.line(true)');A=Image.new('RGBA',(192*13,192*3));B=A.copy()
-        for n in range(39): q=(n%13*192,n//13*192);A.paste(down(r('kit',n,576,False),3),q);B.paste(down(mask(r('kit',n,576,True)),3),q)
+    if 'k' in WHAT: # サブと必殺のアイコン（13列×4段。並びは index.html の icS・icX）
+        r.g.evaluate('three.line(true)');A=Image.new('RGBA',(192*13,192*4));B=A.copy()
+        for n in range(50): q=(n%13*192,n//13*192);A.paste(down(r('kit',n,576,False),3),q);B.paste(down(mask(r('kit',n,576,True)),3),q)
         sv(A,'k',90);sv(B,'km',80)
     if not PROPS: sys.exit()
     r.g.evaluate('three.line(true)')
