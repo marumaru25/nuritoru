@@ -5,7 +5,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {makeChar,step,makeTool,prop,team,teamM,olm} from './models.js';
 
 const {PI,sin,cos,tan,max,min}=Math;
-const UNIT=76/5.28; // モデル1 = ゲーム内 14.39
+const UNIT=76/5.28*1.15; // モデル1 = ゲーム内 14.39（3Dでは少し大きめ）
 const cvs=document.getElementById('g3');
 let R;
 try{R=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){console.warn('3D off',e)}

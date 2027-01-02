@@ -1,5 +1,5 @@
 // ---------- 3D表示（r3d.js）。床・カベ・キャラは3D、ほかの絵はその場所に合わせて重ねる ----------
-const EL3=55/180*PI,BODYFORM=['kraken','shark','crab','hball'];let g3on=false,t3=0;
+const EL3=50/180*PI,BODYFORM=['kraken','shark','crab','hball'];let g3on=false,t3=0;
 const use3=p=>!p.dead&&!p.sub&&!(p.form&&BODYFORM.includes(p.form));
 const bb=(x,y,h,ay,fn)=>{const [X,Y,s]=R3D.project(x,h,y);if(!s)return;const v=s*cos(R3D.el)/cos(.66);g.setTransform(s,0,0,v,X-x*s,Y-ay*v);fn()};
 const gd=(x,y,h,fn)=>{const a=R3D.project(x,h,y),b=R3D.project(x+1,h,y),c=R3D.project(x,h,y+1);if(!a[2]||!b[2]||!c[2])return;const A=b[0]-a[0],B=b[1]-a[1],E=c[0]-a[0],F=c[1]-a[1];g.setTransform(A,B,E,F,a[0]-x*A-y*E,a[1]-x*B-y*F);fn()};
